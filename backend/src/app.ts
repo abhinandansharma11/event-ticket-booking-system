@@ -9,5 +9,10 @@ import express, { type Express } from 'express';
 export function createApp(): Express {
   const app = express();
 
+  // Liveness probe for monitoring and deployment health checks.
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
   return app;
 }
