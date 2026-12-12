@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment variables (commit .env.example files only)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Test coverage
+coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Temporary and cache files
+tmp/
+temp/
+.cache/
+.eslintcache
+*.tmp
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git bundles produced for submission
+*.bundle
