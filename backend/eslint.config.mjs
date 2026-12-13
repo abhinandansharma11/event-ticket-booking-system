@@ -18,6 +18,13 @@ export default tseslint.config(
         tsconfigRootDir: import.meta.dirname,
       },
     },
+    rules: {
+      // Allow intentionally unused parameters when prefixed with "_" (e.g. Express's 4-arg error handler).
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
+      ],
+    },
   },
 
   // Plain JS config files are outside the TypeScript project: lint them without type information.

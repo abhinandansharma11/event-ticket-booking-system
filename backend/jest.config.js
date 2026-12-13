@@ -1,4 +1,14 @@
-/** @type {import('jest').Config} */
+/**
+ * Run Jest through the npm scripts (`npm test`), not `npx jest`.
+ *
+ * The scripts start Node with `--experimental-vm-modules` because the MongoDB driver (v7)
+ * loads Node's `os` module with a dynamic `import()` when building its connection handshake.
+ * Jest executes code in a `vm` sandbox where dynamic `import()` throws unless that flag is set;
+ * the driver then sends an incomplete handshake, the server rejects it, and every connection
+ * hangs until server selection times out.
+ *
+ * @type {import('jest').Config}
+ */
 module.exports = {
   testEnvironment: 'node',
   transform: {
