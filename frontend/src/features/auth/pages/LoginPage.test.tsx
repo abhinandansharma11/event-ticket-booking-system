@@ -1,6 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { buildSession } from '../../../../tests/helpers/auth';
+import { mockEmptyUpcomingEvents } from '../../../../tests/helpers/events';
 import { renderApp } from '../../../../tests/helpers/render-app';
 import { API, server } from '../../../../tests/msw-server';
 
@@ -8,6 +9,8 @@ const fieldErrorOf = (input: HTMLElement) =>
   document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent;
 
 describe('login page', () => {
+  beforeEach(mockEmptyUpcomingEvents);
+
   const credentials = () => ({
     email: `fan-${crypto.randomUUID().slice(0, 6)}@example.test`,
     password: `pw-${crypto.randomUUID()}`,

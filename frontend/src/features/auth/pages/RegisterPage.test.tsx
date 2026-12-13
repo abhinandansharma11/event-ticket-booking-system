@@ -1,6 +1,7 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { buildSession } from '../../../../tests/helpers/auth';
+import { mockEmptyUpcomingEvents } from '../../../../tests/helpers/events';
 import { renderApp } from '../../../../tests/helpers/render-app';
 import { API, server } from '../../../../tests/msw-server';
 
@@ -8,6 +9,8 @@ const fieldErrorOf = (input: HTMLElement) =>
   document.getElementById(input.getAttribute('aria-describedby') ?? '')?.textContent;
 
 describe('registration page', () => {
+  beforeEach(mockEmptyUpcomingEvents);
+
   const details = () => ({
     name: 'Priya Natarajan',
     email: `new-${crypto.randomUUID().slice(0, 6)}@example.test`,
@@ -41,7 +44,11 @@ describe('registration page', () => {
     expect(screen.getByLabelText(/^email/i)).toHaveAttribute('type', 'email');
     expect(screen.getByLabelText(/^password/i)).toHaveAttribute('autocomplete', 'new-password');
     expect(screen.getByLabelText(/^confirm password/i)).toHaveAttribute('type', 'password');
-    expect(screen.getByRole('link', { name: /log in/i })).toHaveAttribute('href', '/login');
+    // Scoped to the page: the header has its own "Log in" link.
+    expect(within(screen.getByRole('main')).getByRole('link', { name: /log in/i })).toHaveAttribute(
+      'href',
+      '/login',
+    );
   });
 
   it('registers, logs the new user in and shows the events page', async () => {
@@ -115,6 +122,27 @@ describe('registration page', () => {
     await fillIn(user, input);
 
     expect(await screen.findByRole('heading', { name: /upcoming events/i })).toBeInTheDocument();
+  });
+
+  it('sends the user to login if account creation succeeds but automatic login fails', async () => {
+    const input = details();
+    const { user: registeredUser } = buildSession({ name: input.name, email: input.email });
+    server.use(
+      http.post(`${API}/api/auth/register`, () =>
+        HttpResponse.json({ user: registeredUser }, { status: 201 }),
+      ),
+      http.post(`${API}/api/auth/login`, () => HttpResponse.error()),
+    );
+    const { router, user } = renderApp('/register');
+
+    await fillIn(user, input);
+
+    expect(await screen.findByRole('heading', { name: /^log in$/i })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent(/account was created/i);
+    expect(screen.getByLabelText(/^email/i)).toHaveValue(input.email);
+    expect(screen.getByLabelText(/^password/i)).toHaveValue('');
+    expect(router.state.location.pathname).toBe('/login');
+    expect(localStorage.length).toBe(0);
   });
 
   it('shows an email that is already registered on the email field', async () => {

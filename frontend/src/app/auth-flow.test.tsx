@@ -1,11 +1,13 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { buildSession } from '../../tests/helpers/auth';
+import { mockEmptyUpcomingEvents } from '../../tests/helpers/events';
 import { renderApp } from '../../tests/helpers/render-app';
 import { API, server } from '../../tests/msw-server';
 
 describe('authentication across the app', () => {
   const banner = () => screen.getByRole('banner');
+  beforeEach(mockEmptyUpcomingEvents);
 
   describe('when logged out', () => {
     it('sends a visitor to the login page instead of the events page', async () => {
@@ -87,10 +89,7 @@ describe('authentication across the app', () => {
           ),
         ),
       );
-      const { services } = renderApp('/', { storedSession: buildSession() });
-      await screen.findByRole('heading', { name: /upcoming events/i });
-
-      await act(() => services.api.get('/api/events').catch(() => undefined));
+      renderApp('/', { storedSession: buildSession() });
 
       expect(await screen.findByRole('heading', { name: /log in/i })).toBeInTheDocument();
       expect(screen.getByRole('status')).toHaveTextContent(/session has expired/i);

@@ -182,6 +182,26 @@ describe('createApiClient', () => {
     expect(onUnauthorized).not.toHaveBeenCalled();
   });
 
+  it('does not invalidate a newer session when an older request returns 401', async () => {
+    const onUnauthorized = vi.fn();
+    let token = 'old-token';
+    server.use(
+      http.get(`${API}/api/events`, ({ request }) => {
+        expect(request.headers.get('Authorization')).toBe('Bearer old-token');
+        token = 'new-token';
+        return HttpResponse.json(
+          { error: { code: 'INVALID_TOKEN', message: 'The access token is not valid' } },
+          { status: 401 },
+        );
+      }),
+    );
+
+    await expect(
+      client({ getToken: () => token, onUnauthorized }).get('/api/events'),
+    ).rejects.toMatchObject({ status: 401, code: 'INVALID_TOKEN' });
+    expect(onUnauthorized).not.toHaveBeenCalled();
+  });
+
   it('lets a caller cancel a request, rejecting with an AbortError rather than an ApiError', async () => {
     server.use(
       http.get(`${API}/api/events`, async () => {

@@ -1,22 +1,82 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/instrument-sans';
 
 /*
- * Design tokens. Colours meet WCAG AA contrast for their intended pairings:
- * ink on paper for text, white on accent for buttons.
+ * Design tokens. Text colours meet WCAG AA (4.5:1) on the backgrounds they are used on:
+ * ink and ink-muted on paper and surface, white on accent, the strong tones on their soft tints.
  */
 @theme {
-  --color-paper: #faf8f5;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f7f4ee;
+  --color-paper-deep: #efe9df;
+  --color-surface: #ffffff;
+  --color-night: #1d1916;
   --color-ink: #1c1917;
-  --color-ink-muted: #57534e;
-  --color-line: #e7e5e4;
+  --color-ink-muted: #5b544d;
+  --color-ink-subtle: #8a8279;
+  --color-line: #e6dfd4;
+  --color-line-strong: #d3c9bb;
+
   --color-accent: #c2410c;
   --color-accent-strong: #9a3412;
-  --color-accent-soft: #fff7ed;
+  --color-accent-soft: #fdebdd;
+  --color-accent-bright: #fdba74;
+
+  --color-danger: #b91c1c;
+  --color-danger-strong: #991b1b;
+  --color-danger-soft: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-strong: #1e3a8a;
+  --color-info-soft: #eff6ff;
+  --color-success: #15803d;
+  --color-success-soft: #f0fdf4;
 }
 
 @layer base {
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* The perforated edge between a ticket's stub and its body, with a notch at each end. */
+@layer components {
+  .ticket-stub::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    right: 0;
+    border-right: 2px dashed rgb(247 244 238 / 0.28);
+  }
+  .ticket-stub::before {
+    content: '';
+    position: absolute;
+    top: -0.75rem;
+    right: -0.75rem;
+    width: 1.5rem;
+    height: calc(100% + 1.5rem);
+    background:
+      radial-gradient(circle at center 0.75rem, var(--color-paper) 0.7rem, transparent 0.75rem),
+      radial-gradient(
+        circle at center calc(100% - 0.75rem),
+        var(--color-paper) 0.7rem,
+        transparent 0.75rem
+      );
+    z-index: 1;
   }
 }

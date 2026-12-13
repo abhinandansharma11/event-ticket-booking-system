@@ -1,15 +1,19 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
+import { AppProviders } from './app/AppProviders';
 import { routes } from './app/routes';
-// Validates the environment before anything renders; a misconfigured build fails visibly.
-import './config/env';
+import { createAppServices } from './app/services';
+import { config } from './config/env';
 import './styles.css';
 
+const services = createAppServices({ apiBaseUrl: config.apiBaseUrl, storage: window.localStorage });
 const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AppProviders services={services}>
+      <RouterProvider router={router} />
+    </AppProviders>
   </StrictMode>,
 );

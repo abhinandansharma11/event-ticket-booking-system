@@ -23,5 +23,6 @@ export function renderApp(path = '/', { storedSession }: RenderAppOptions = {}) 
       <RouterProvider router={router} />
     </AppProviders>,
   );
-  return { ...view, router, services, user: userEvent.setup() };
+  // No pause between keystrokes: typing long test values one key at a time is otherwise slow.
+  return { ...view, router, services, user: userEvent.setup({ delay: null }) };
 }
