@@ -55,8 +55,13 @@ export async function loginUser(
   return { token: issueAccessToken(publicUser, settings), user: publicUser };
 }
 
-/** The only user fields that ever leave the API. */
-function toPublicUser(user: { id: string; name: string; email: string; role: UserRole }) {
+/** The only user fields that ever leave the API or reach route handlers. */
+export function toPublicUser(user: {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+}): PublicUser {
   return { id: user.id, name: user.name, email: user.email, role: user.role };
 }
 
