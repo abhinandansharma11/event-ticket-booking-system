@@ -22,6 +22,8 @@ module.exports = {
     'src/**/*.ts',
     // Process entry point: only wires the app to a port, exercised by running the server.
     '!src/server.ts',
+    // Command-line entry points: exercised by running them as separate processes.
+    '!src/scripts/**',
   ],
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'text-summary', 'lcov'],

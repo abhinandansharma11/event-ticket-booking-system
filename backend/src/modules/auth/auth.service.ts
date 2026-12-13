@@ -1,11 +1,10 @@
+import { isDuplicateKeyError } from '../../db/errors';
 import { ConflictError, UnauthorizedError } from '../../errors/app-error';
 import { UserModel, type UserRole } from '../users/user.model';
 import type { LoginInput, RegisterInput } from './auth.schemas';
 import type { AuthSettings } from './auth.settings';
 import { hashPassword, verifyPassword } from './password';
 import { issueAccessToken } from './token';
-
-const DUPLICATE_KEY_ERROR = 11000;
 
 export interface PublicUser {
   id: string;
@@ -63,11 +62,4 @@ export function toPublicUser(user: {
   role: UserRole;
 }): PublicUser {
   return { id: user.id, name: user.name, email: user.email, role: user.role };
-}
-
-/** True when MongoDB rejected a write because of the unique index on the given field. */
-function isDuplicateKeyError(error: unknown, field: string): boolean {
-  if (typeof error !== 'object' || error === null) return false;
-  const { code, keyPattern } = error as { code?: unknown; keyPattern?: Record<string, unknown> };
-  return code === DUPLICATE_KEY_ERROR && keyPattern !== undefined && field in keyPattern;
 }

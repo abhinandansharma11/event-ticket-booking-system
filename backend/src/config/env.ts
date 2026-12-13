@@ -26,6 +26,12 @@ const wholeNumber = () =>
     .transform(Number)
     .pipe(z.int('must be a whole number within the safe integer range'));
 
+/** A MongoDB connection string; shared by the server and the admin seed script. */
+export const mongodbUriSchema = requiredString().regex(
+  /^mongodb(\+srv)?:\/\/\S+$/,
+  'must be a MongoDB connection string starting with mongodb:// or mongodb+srv://',
+);
+
 const envSchema = z.object({
   NODE_ENV: z
     .enum(['development', 'test', 'production'], {
@@ -38,10 +44,7 @@ const envSchema = z.object({
       .min(MIN_PORT, `must be between ${MIN_PORT} and ${MAX_PORT}`)
       .max(MAX_PORT, `must be between ${MIN_PORT} and ${MAX_PORT}`),
   ),
-  MONGODB_URI: requiredString().regex(
-    /^mongodb(\+srv)?:\/\/\S+$/,
-    'must be a MongoDB connection string starting with mongodb:// or mongodb+srv://',
-  ),
+  MONGODB_URI: mongodbUriSchema,
   JWT_SECRET: requiredString().min(
     MIN_JWT_SECRET_LENGTH,
     `must be at least ${MIN_JWT_SECRET_LENGTH} characters`,
@@ -50,20 +53,32 @@ const envSchema = z.object({
 });
 
 /**
- * Validates environment variables and maps them to {@link AppConfig}.
+ * Validates environment variables against `schema`.
  *
  * Throws a single error naming every invalid variable. Messages describe the rule that was
  * broken but never include the received value, because values such as MONGODB_URI carry secrets.
  */
-export function loadConfig(env: Record<string, string | undefined>): AppConfig {
-  const result = envSchema.safeParse(env);
+export function parseEnvironment<Schema extends z.ZodType>(
+  schema: Schema,
+  env: Record<string, string | undefined>,
+  description: string,
+): z.output<Schema> {
+  const result = schema.safeParse(env);
 
   if (!result.success) {
     const problems = result.error.issues.map((issue) => `${issue.path.join('.')} ${issue.message}`);
-    throw new Error(`Invalid environment configuration:\n  - ${problems.join('\n  - ')}`);
+    throw new Error(`Invalid ${description}:\n  - ${problems.join('\n  - ')}`);
   }
+  return result.data;
+}
 
-  const { NODE_ENV, PORT, MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN_SECONDS } = result.data;
+/** Validates the server's environment variables and maps them to {@link AppConfig}. */
+export function loadConfig(env: Record<string, string | undefined>): AppConfig {
+  const { NODE_ENV, PORT, MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN_SECONDS } = parseEnvironment(
+    envSchema,
+    env,
+    'environment configuration',
+  );
   return {
     nodeEnv: NODE_ENV,
     port: PORT,

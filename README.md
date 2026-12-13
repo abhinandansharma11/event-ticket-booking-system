@@ -36,7 +36,23 @@ The project is built incrementally with Test-Driven Development (Red â†’ Green â
 
 ## Getting Started
 
-Setup instructions will be added once the backend and frontend are scaffolded.
+Full setup instructions will be added once the frontend is scaffolded.
+
+### Creating the admin account
+
+Admins cannot register through the API. Create one with the seed script, which reads
+`MONGODB_URI`, `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `backend/.env`
+(see `backend/.env.example`) or from the environment:
+
+```bash
+cd backend
+npm run build
+npm run seed:admin
+```
+
+The script can be run again safely: an existing admin is left unchanged, and an email that already
+belongs to a regular user is refused rather than promoted. It prints only the outcome and the
+admin's email.
 
 ## My AI Usage
 
