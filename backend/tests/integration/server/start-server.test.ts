@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { startServer, type RunningServer } from '../../../src/start-server';
-import { getUnusedPort } from '../../helpers/network';
+import { getUnusedPort, occupyPort } from '../../helpers/network';
 import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
 
 const { connected, disconnected } = mongoose.ConnectionStates;
@@ -54,6 +54,19 @@ describe('startServer', () => {
 
     await expect(starting).rejects.toThrow(/unable to connect to mongodb/i);
     await expect(fetch(healthUrl(appPort))).rejects.toThrow();
+  });
+
+  it('closes the database connection when the port is already in use', async () => {
+    const occupied = await occupyPort();
+
+    try {
+      const starting = startServer({ port: occupied.port, mongodbUri: testDatabase.uri });
+
+      await expect(starting).rejects.toMatchObject({ code: 'EADDRINUSE' });
+      expect(mongoose.connection.readyState).toBe(disconnected);
+    } finally {
+      await occupied.release();
+    }
   });
 
   describe('stop', () => {
