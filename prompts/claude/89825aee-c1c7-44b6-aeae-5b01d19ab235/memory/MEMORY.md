@@ -1,0 +1,5 @@
+- [Commit co-author trailer](commit-coauthor-trailer.md) — exact "Co-authored-by: Claude <AI@users.noreply.github.com>" per assessment PDF, two blank lines before it
+- [Testing and data guidelines](testing-and-data-guidelines.md) — no hardcoded business data, real Mongo replica set in tests, no test-fitted logic
+- [Deployment and CI plan](deployment-and-ci-plan.md) — Vercel/Render/Atlas + GitHub Actions; CI right after DB setup, CD later gated on checks
+- [No auto-commit TDD workflow](no-auto-commit-tdd-workflow.md) — user commits each step; stop at red; never commit/push
+- [Short commit messages](short-commit-messages.md) — subject line + trailer only, explanations go in the chat

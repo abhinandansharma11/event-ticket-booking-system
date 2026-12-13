@@ -1,0 +1,1157 @@
+FAIL tests/integration/events/add-seats.test.ts (7.027 s)
+  ● POST /api/events/:id/add-seats › as an admin › adds one seat and returns the updated event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+    [0m [90m 84 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m addSeats(event[33m.[39mid[33m,[39m { seats })[33m;[39m
+     [90m 85 |[39m
+    [31m[1m>[22m[39m[90m 86 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 87 |[39m       expect(bodyOf(response)[33m.[39mevent)[33m.[39mtoEqual({ [33m...[39mevent[33m,[39m seatsAvailable[33m:[39m initial [33m+[39m seats })[33m;[39m
+     [90m 88 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(initial [33m+[39m seats)[33m;[39m
+     [90m 89 |[39m     })[33m;[39m[0m
+
+      at tests/integration/events/add-seats.test.ts:86:31
+
+  ● POST /api/events/:id/add-seats › as an admin › adds the 50 from the assignment and returns the updated event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+    [0m [90m 84 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m addSeats(event[33m.[39mid[33m,[39m { seats })[33m;[39m
+     [90m 85 |[39m
+    [31m[1m>[22m[39m[90m 86 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 87 |[39m       expect(bodyOf(response)[33m.[39mevent)[33m.[39mtoEqual({ [33m...[39mevent[33m,[39m seatsAvailable[33m:[39m initial [33m+[39m seats })[33m;[39m
+     [90m 88 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(initial [33m+[39m seats)[33m;[39m
+     [90m 89 |[39m     })[33m;[39m[0m
+
+      at tests/integration/events/add-seats.test.ts:86:31
+
+  ● POST /api/events/:id/add-seats › as an admin › adds a random batch and returns the updated event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+    [0m [90m 84 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m addSeats(event[33m.[39mid[33m,[39m { seats })[33m;[39m
+     [90m 85 |[39m
+    [31m[1m>[22m[39m[90m 86 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                               [31m[1m^[22m[39m
+     [90m 87 |[39m       expect(bodyOf(response)[33m.[39mevent)[33m.[39mtoEqual({ [33m...[39mevent[33m,[39m seatsAvailable[33m:[39m initial [33m+[39m seats })[33m;[39m
+     [90m 88 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(initial [33m+[39m seats)[33m;[39m
+     [90m 89 |[39m     })[33m;[39m[0m
+
+      at tests/integration/events/add-seats.test.ts:86:31
+
+  ● POST /api/events/:id/add-seats › as an admin › changes nothing but the seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 15
+    Received: 10
+
+    [0m [90m  97 |[39m       [36mconst[39m { seatsAvailable[33m,[39m updatedAt[33m:[39m _after[33m,[39m [33m...[39mrest } [33m=[39m ([36mawait[39m findStored(event[33m.[39mid))[33m![39m[33m;[39m
+     [90m  98 |[39m       [36mconst[39m { seatsAvailable[33m:[39m _seats[33m,[39m updatedAt[33m:[39m _before[33m,[39m [33m...[39mrestBefore } [33m=[39m before[33m![39m[33m;[39m
+    [31m[1m>[22m[39m[90m  99 |[39m       expect(seatsAvailable)[33m.[39mtoBe([35m15[39m)[33m;[39m
+     [90m     |[39m                              [31m[1m^[22m[39m
+     [90m 100 |[39m       expect(rest)[33m.[39mtoEqual(restBefore)[33m;[39m
+     [90m 101 |[39m     })[33m;[39m
+     [90m 102 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:99:30)
+
+  ● POST /api/events/:id/add-seats › as an admin › makes a sold-out event bookable again
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 103 |[39m     it([32m'makes a sold-out event bookable again'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 104 |[39m       [36mconst[39m event [33m=[39m [36mawait[39m createEvent({ seatsAvailable[33m:[39m [35m0[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 105 |[39m       expect(([36mawait[39m book(event[33m.[39mid[33m,[39m [35m1[39m))[33m.[39mstatus)[33m.[39mtoBe([35m409[39m)[33m;[39m
+     [90m     |[39m                                                [31m[1m^[22m[39m
+     [90m 106 |[39m
+     [90m 107 |[39m       expect(([36mawait[39m addSeats(event[33m.[39mid[33m,[39m { seats[33m:[39m [35m3[39m }))[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m 108 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:105:48)
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for zero, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for a negative count, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for a fractional count, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for a string, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for null, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for a count beyond the safe integer range, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for no count, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:137:7
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 400 for any other field, such as a new seat total
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:147:7)
+
+  ● POST /api/events/:id/add-seats › with an invalid seat count › returns 409 when the new total would exceed the largest safe seat count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:157:7)
+
+  ● POST /api/events/:id/add-seats › addressing the event › returns 404 for an event that does not exist
+
+    expect(received).toMatchObject(expected)
+
+    Matcher error: received value must be a non-null object
+
+    Received has value: undefined
+
+    [0m [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+     [90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+    [31m[1m>[22m[39m[90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m
+     [90m 57 |[39m   beforeAll([36masync[39m () [33m=>[39m {[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:54:36)
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:164:7)
+
+  ● POST /api/events/:id/add-seats › addressing the event › returns 400 for the malformed id "not-an-id"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:175:7
+
+  ● POST /api/events/:id/add-seats › addressing the event › returns 400 for the malformed id "123"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at tests/integration/events/add-seats.test.ts:175:7
+
+  ● POST /api/events/:id/add-seats › access control › returns 403 for a regular user, leaving the seats unchanged
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+    [0m [90m 51 |[39m
+     [90m 52 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 53 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 54 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 55 |[39m   }[33m;[39m
+     [90m 56 |[39m[0m
+
+      at expectError (tests/integration/events/add-seats.test.ts:53:29)
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:191:7)
+
+  ● POST /api/events/:id/add-seats › concurrency › applies every one of many simultaneous additions
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 12
+    + Received  + 12
+
+      Array [
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+      ]
+
+    [0m [90m 202 |[39m       [36mconst[39m responses [33m=[39m [36mawait[39m [33mPromise[39m[33m.[39mall(batches[33m.[39mmap((seats) [33m=>[39m addSeats(event[33m.[39mid[33m,[39m { seats })))[33m;[39m
+     [90m 203 |[39m
+    [31m[1m>[22m[39m[90m 204 |[39m       expect(responses[33m.[39mmap((response) [33m=>[39m response[33m.[39mstatus))[33m.[39mtoEqual(batches[33m.[39mmap(() [33m=>[39m [35m200[39m))[33m;[39m
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 205 |[39m       [36mconst[39m added [33m=[39m batches[33m.[39mreduce((sum[33m,[39m seats) [33m=>[39m sum [33m+[39m seats[33m,[39m [35m0[39m)[33m;[39m
+     [90m 206 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(initial [33m+[39m added)[33m;[39m
+     [90m 207 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:204:60)
+
+  ● POST /api/events/:id/add-seats › concurrency › keeps the seat count exact when additions and bookings race
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+      Array [
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    -   200,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+      ]
+
+    [0m [90m 218 |[39m       ])[33m;[39m
+     [90m 219 |[39m
+    [31m[1m>[22m[39m[90m 220 |[39m       expect(addResponses[33m.[39mmap((response) [33m=>[39m response[33m.[39mstatus))[33m.[39mtoEqual(additions[33m.[39mmap(() [33m=>[39m [35m200[39m))[33m;[39m
+     [90m     |[39m                                                               [31m[1m^[22m[39m
+     [90m 221 |[39m       bookResponses
+     [90m 222 |[39m         [33m.[39mfilter((response) [33m=>[39m response[33m.[39mstatus [33m!==[39m [35m201[39m)
+     [90m 223 |[39m         [33m.[39mforEach((response) [33m=>[39m expectError(response[33m,[39m [35m409[39m[33m,[39m [32m'NOT_ENOUGH_SEATS'[39m))[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/events/add-seats.test.ts:220:63)
+
+FAIL tests/integration/bookings/book-tickets.test.ts (9.522 s)
+  ● POST /api/events/:id/book › a successful booking › returns 201 with a confirmed booking for the logged-in user
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 119 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets[33m:[39m [35m2[39m })[33m;[39m
+     [90m 120 |[39m
+    [31m[1m>[22m[39m[90m 121 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 122 |[39m       [36mconst[39m { booking } [33m=[39m bodyOf(response)[33m;[39m
+     [90m 123 |[39m       expect(booking)[33m.[39mtoEqual({
+     [90m 124 |[39m         id[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string[33m,[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:121:31)
+
+  ● POST /api/events/:id/book › a successful booking › reduces the seats by the 1 ticket(s) booked
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 140 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 141 |[39m
+    [31m[1m>[22m[39m[90m 142 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 143 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(seats [33m-[39m tickets)[33m;[39m
+     [90m 144 |[39m     })[33m;[39m
+     [90m 145 |[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:142:31
+
+  ● POST /api/events/:id/book › a successful booking › reduces the seats by the 2 ticket(s) booked
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 140 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 141 |[39m
+    [31m[1m>[22m[39m[90m 142 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 143 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(seats [33m-[39m tickets)[33m;[39m
+     [90m 144 |[39m     })[33m;[39m
+     [90m 145 |[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:142:31
+
+  ● POST /api/events/:id/book › a successful booking › reduces the seats by the 7 ticket(s) booked
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 140 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 141 |[39m
+    [31m[1m>[22m[39m[90m 142 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 143 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe(seats [33m-[39m tickets)[33m;[39m
+     [90m 144 |[39m     })[33m;[39m
+     [90m 145 |[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:142:31
+
+  ● POST /api/events/:id/book › a successful booking › stores the booking in MongoDB with the user, event, tickets, total, time and status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 149 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets[33m:[39m [35m4[39m })[33m;[39m
+     [90m 150 |[39m
+    [31m[1m>[22m[39m[90m 151 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 152 |[39m       [36mconst[39m stored [33m=[39m [36mawait[39m bookingsFor(event[33m.[39mid)[33m;[39m
+     [90m 153 |[39m       expect(stored)[33m.[39mtoHaveLength([35m1[39m)[33m;[39m
+     [90m 154 |[39m       expect(stored[[35m0[39m])[33m.[39mtoMatchObject({[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:151:31)
+
+  ● POST /api/events/:id/book › a successful booking › charges 0.1 x 3 tickets as exactly 0.3
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 174 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 175 |[39m
+    [31m[1m>[22m[39m[90m 176 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 177 |[39m       expect(bodyOf(response)[33m.[39mbooking[33m.[39mtotalPrice)[33m.[39mtoBe(total)[33m;[39m
+     [90m 178 |[39m       expect(([36mawait[39m bookingsFor(event[33m.[39mid))[[35m0[39m])[33m.[39mtoMatchObject({
+     [90m 179 |[39m         totalPriceInMinorUnits[33m:[39m [33mMath[39m[33m.[39mround(total [33m*[39m [35m100[39m)[33m,[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:176:31
+
+  ● POST /api/events/:id/book › a successful booking › charges 19.99 x 7 tickets as exactly 139.93
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 174 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 175 |[39m
+    [31m[1m>[22m[39m[90m 176 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 177 |[39m       expect(bodyOf(response)[33m.[39mbooking[33m.[39mtotalPrice)[33m.[39mtoBe(total)[33m;[39m
+     [90m 178 |[39m       expect(([36mawait[39m bookingsFor(event[33m.[39mid))[[35m0[39m])[33m.[39mtoMatchObject({
+     [90m 179 |[39m         totalPriceInMinorUnits[33m:[39m [33mMath[39m[33m.[39mround(total [33m*[39m [35m100[39m)[33m,[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:176:31
+
+  ● POST /api/events/:id/book › a successful booking › charges 4999.99 x 1 tickets as exactly 4999.99
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 174 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 175 |[39m
+    [31m[1m>[22m[39m[90m 176 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 177 |[39m       expect(bodyOf(response)[33m.[39mbooking[33m.[39mtotalPrice)[33m.[39mtoBe(total)[33m;[39m
+     [90m 178 |[39m       expect(([36mawait[39m bookingsFor(event[33m.[39mid))[[35m0[39m])[33m.[39mtoMatchObject({
+     [90m 179 |[39m         totalPriceInMinorUnits[33m:[39m [33mMath[39m[33m.[39mround(total [33m*[39m [35m100[39m)[33m,[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:176:31
+
+  ● POST /api/events/:id/book › a successful booking › charges 0 x 5 tickets as exactly 0
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 174 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets })[33m;[39m
+     [90m 175 |[39m
+    [31m[1m>[22m[39m[90m 176 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 177 |[39m       expect(bodyOf(response)[33m.[39mbooking[33m.[39mtotalPrice)[33m.[39mtoBe(total)[33m;[39m
+     [90m 178 |[39m       expect(([36mawait[39m bookingsFor(event[33m.[39mid))[[35m0[39m])[33m.[39mtoMatchObject({
+     [90m 179 |[39m         totalPriceInMinorUnits[33m:[39m [33mMath[39m[33m.[39mround(total [33m*[39m [35m100[39m)[33m,[39m[0m
+
+      at tests/integration/bookings/book-tickets.test.ts:176:31
+
+  ● POST /api/events/:id/book › a successful booking › charges the price at booking time and keeps it when the price changes later
+
+    TypeError: Cannot read properties of undefined (reading 'totalPrice')
+
+    [0m [90m 194 |[39m       })[33m;[39m
+     [90m 195 |[39m
+    [31m[1m>[22m[39m[90m 196 |[39m       expect(bodyOf(response)[33m.[39mbooking[33m.[39mtotalPrice)[33m.[39mtoBe([35m30.5[39m)[33m;[39m
+     [90m     |[39m                                      [31m[1m^[22m[39m
+     [90m 197 |[39m       expect(([36mawait[39m bookingsFor(event[33m.[39mid))[[35m0[39m])[33m.[39mtoMatchObject({ totalPriceInMinorUnits[33m:[39m [35m3050[39m })[33m;[39m
+     [90m 198 |[39m     })[33m;[39m
+     [90m 199 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:196:38)
+
+  ● POST /api/events/:id/book › a successful booking › allows booking every remaining seat, leaving the event sold out
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 204 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets[33m:[39m seats })[33m;[39m
+     [90m 205 |[39m
+    [31m[1m>[22m[39m[90m 206 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 207 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe([35m0[39m)[33m;[39m
+     [90m 208 |[39m     })[33m;[39m
+     [90m 209 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:206:31)
+
+  ● POST /api/events/:id/book › a successful booking › shows the reduced seats in the event listing
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 8
+
+      Array [
+    -   ObjectContaining {
+    +   Object {
+    +     "category": "sports",
+    +     "code": "EVT-A43A0E1B",
+    +     "dateTime": "2027-01-09T13:50:33.282Z",
+          "id": "6b1ea2a982cb1123251d988e",
+    -     "seatsAvailable": 27,
+    +     "name": "City Derby",
+    +     "seatsAvailable": 30,
+    +     "ticketPrice": 1576.36,
+    +     "venue": "Riverside Arena",
+        },
+      ]
+
+    [0m [90m 214 |[39m       [36mconst[39m listed [33m=[39m [36mawait[39m withToken(request(app)[33m.[39m[36mget[39m([32m'/api/events'[39m)[33m,[39m customer[33m.[39mtoken)[33m;[39m
+     [90m 215 |[39m
+    [31m[1m>[22m[39m[90m 216 |[39m       expect(bodyOf(listed)[33m.[39mevents)[33m.[39mtoEqual([
+     [90m     |[39m                                     [31m[1m^[22m[39m
+     [90m 217 |[39m         expect[33m.[39mobjectContaining({ id[33m:[39m event[33m.[39mid[33m,[39m seatsAvailable[33m:[39m [35m27[39m })[33m,[39m
+     [90m 218 |[39m       ])[33m;[39m
+     [90m 219 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:216:37)
+
+  ● POST /api/events/:id/book › a successful booking › lets a user book the same event more than once, as separate bookings
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    -   201,
+    -   201,
+    +   404,
+    +   404,
+      ]
+
+    [0m [90m 227 |[39m       ][33m;[39m
+     [90m 228 |[39m
+    [31m[1m>[22m[39m[90m 229 |[39m       expect(responses[33m.[39mmap((response) [33m=>[39m response[33m.[39mstatus))[33m.[39mtoEqual([[35m201[39m[33m,[39m [35m201[39m])[33m;[39m
+     [90m     |[39m                                                            [31m[1m^[22m[39m
+     [90m 230 |[39m       expect([36mawait[39m bookingsFor(event[33m.[39mid))[33m.[39mtoHaveLength([35m2[39m)[33m;[39m
+     [90m 231 |[39m       expect([36mawait[39m storedSeats(event[33m.[39mid))[33m.[39mtoBe([35m7[39m)[33m;[39m
+     [90m 232 |[39m     })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:229:60)
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for zero tickets
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for a negative ticket count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for a fractional ticket count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for the ticket count as a string
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for a null ticket count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for a boolean ticket count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for the ticket count in an array
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for a ticket count beyond the safe integer range
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for no ticket count
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:251:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 when the body tries to set userId
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:265:9
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 when the body tries to set totalPrice
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:265:9
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 when the body tries to set status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:265:9
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 409 when more tickets are requested than seats remain
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:275:7)
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 409 for a sold-out event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:282:7)
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 409 for an event that started a minute ago
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:292:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 409 for an event that ended last month
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:292:7
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 404 for an event that does not exist
+
+    expect(received).toMatchObject(expected)
+
+    Matcher error: received value must be a non-null object
+
+    Received has value: undefined
+
+    [0m [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+     [90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+    [31m[1m>[22m[39m[90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m
+     [90m 89 |[39m   [90m/** Asserts that a rejected request left the event's seats and its bookings untouched. */[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:86:36)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:299:7)
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for the malformed event id "not-an-id"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:308:9
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for the malformed event id "123"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:308:9
+
+  ● POST /api/events/:id/book › a rejected booking changes no seats and creates no booking › returns 400 for the malformed event id "zzzzzzzzzzzzzzzzzzzzzzzz"
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:308:9
+
+  ● POST /api/events/:id/book › access control › records the booking for the user in the token, whoever else exists
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 332 |[39m       [36mconst[39m response [33m=[39m [36mawait[39m book(event[33m.[39mid[33m,[39m { tickets[33m:[39m [35m1[39m }[33m,[39m otherCustomers[[35m1[39m][33m.[39mtoken)[33m;[39m
+     [90m 333 |[39m
+    [31m[1m>[22m[39m[90m 334 |[39m       expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                               [31m[1m^[22m[39m
+     [90m 335 |[39m       expect(bodyOf(response)[33m.[39mbooking[33m.[39muserId)[33m.[39mtoBe(otherCustomers[[35m1[39m][33m.[39mid)[33m;[39m
+     [90m 336 |[39m     })[33m;[39m
+     [90m 337 |[39m   })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:334:31)
+
+  ● POST /api/events/:id/book › concurrency › never sells more seats than exist when one-ticket requests race
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 11
+    + Received  + 11
+
+      Array [
+    -   201,
+    -   201,
+    -   201,
+    -   201,
+    -   201,
+    -   409,
+    -   409,
+    -   409,
+    -   409,
+    -   409,
+    -   409,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+    +   404,
+      ]
+
+    [0m [90m 351 |[39m
+     [90m 352 |[39m       [36mconst[39m statuses [33m=[39m responses[33m.[39mmap((response) [33m=>[39m response[33m.[39mstatus)[33m.[39msort()[33m;[39m
+    [31m[1m>[22m[39m[90m 353 |[39m       expect(statuses)[33m.[39mtoEqual([
+     [90m     |[39m                        [31m[1m^[22m[39m
+     [90m 354 |[39m         [33m...[39m[33mArray[39m[33m<[39m[33mnumber[39m[33m>[39m(seats)[33m.[39mfill([35m201[39m)[33m,[39m
+     [90m 355 |[39m         [33m...[39m[33mArray[39m[33m<[39m[33mnumber[39m[33m>[39m(attempts [33m-[39m seats)[33m.[39mfill([35m409[39m)[33m,[39m
+     [90m 356 |[39m       ])[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:353:24)
+
+  ● POST /api/events/:id/book › concurrency › keeps seats and bookings consistent when requests of different sizes race
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at tests/integration/bookings/book-tickets.test.ts:371:32
+          at Array.forEach (<anonymous>)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:371:10)
+
+  ● POST /api/events/:id/book › transactions › restores the seats when the booking record cannot be saved
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 500
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:406:7)
+
+  ● POST /api/events/:id/book › transactions › discards the booking record when the seats cannot be updated
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 500
+    Received: 404
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+    [31m[1m>[22m[39m[90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+     [90m    |[39m                             [31m[1m^[22m[39m
+     [90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:85:29)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:416:7)
+
+  ● POST /api/events/:id/book › with event deletion › refuses to delete an event that has confirmed bookings, keeping both
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 404
+
+    [0m [90m 426 |[39m     it([32m'refuses to delete an event that has confirmed bookings, keeping both'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+     [90m 427 |[39m       [36mconst[39m event [33m=[39m [36mawait[39m createEvent({ seatsAvailable[33m:[39m [35m8[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 428 |[39m       expect(([36mawait[39m book(event[33m.[39mid[33m,[39m { tickets[33m:[39m [35m2[39m }))[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m     |[39m                                                             [31m[1m^[22m[39m
+     [90m 429 |[39m
+     [90m 430 |[39m       expectError([36mawait[39m deleteEvent(event[33m.[39mid)[33m,[39m [35m409[39m[33m,[39m [32m'EVENT_HAS_BOOKINGS'[39m)[33m;[39m
+     [90m 431 |[39m[0m
+
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:428:61)
+
+  ● POST /api/events/:id/book › with event deletion › never leaves a booking for a deleted event when deletion and booking race
+
+    expect(received).toMatchObject(expected)
+
+    Matcher error: received value must be a non-null object
+
+    Received has value: undefined
+
+    [0m [90m 84 |[39m   [36mconst[39m expectError [33m=[39m (response[33m:[39m [33mResponse[39m[33m,[39m status[33m:[39m number[33m,[39m code[33m:[39m string) [33m=>[39m {
+     [90m 85 |[39m     expect(response[33m.[39mstatus)[33m.[39mtoBe(status)[33m;[39m
+    [31m[1m>[22m[39m[90m 86 |[39m     expect(bodyOf(response)[33m.[39merror)[33m.[39mtoMatchObject({ code[33m,[39m message[33m:[39m expect[33m.[39many([33mString[39m) [36mas[39m string })[33m;[39m
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 87 |[39m   }[33m;[39m
+     [90m 88 |[39m
+     [90m 89 |[39m   [90m/** Asserts that a rejected request left the event's seats and its bookings untouched. */[39m[0m
+
+      at expectError (tests/integration/bookings/book-tickets.test.ts:86:36)
+      at Object.<anonymous> (tests/integration/bookings/book-tickets.test.ts:446:11)
+
+
+Test Suites: 2 failed, 1 skipped, 13 passed, 15 of 16 total
+Tests:       60 failed, 1 skipped, 325 passed, 386 total
+Snapshots:   0 total
+Time:        21.219 s, estimated 22 s
+Ran all test suites.
+---

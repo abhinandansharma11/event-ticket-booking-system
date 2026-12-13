@@ -1,0 +1,682 @@
+=== typecheck
+OK
+=== lint
+OK
+=== format
+All matched files use Prettier code style!
+=== build
+OK
+=== full suite
+FAIL tests/unit/config/env.test.ts
+  ● loadConfig › maps valid environment variables to typed configuration
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:18:30)
+
+  ● loadConfig › NODE_ENV › accepts development
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:29:24
+
+  ● loadConfig › NODE_ENV › accepts test
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:29:24
+
+  ● loadConfig › NODE_ENV › accepts production
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:29:24
+
+  ● loadConfig › NODE_ENV › defaults to development when not set
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:33:24)
+
+  ● loadConfig › NODE_ENV › rejects an unknown environment name
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /NODE_ENV/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:37:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:37:67)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:37:67)
+
+  ● loadConfig › PORT › accepts 1 as port 1
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:47:24
+
+  ● loadConfig › PORT › accepts 3000 as port 3000
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:47:24
+
+  ● loadConfig › PORT › accepts 65535 as port 65535
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:47:24
+
+  ● loadConfig › PORT › rejects "0"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:51:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:51:61
+      at tests/unit/config/env.test.ts:51:61
+
+  ● loadConfig › PORT › rejects "65536"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:51:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:51:61
+      at tests/unit/config/env.test.ts:51:61
+
+  ● loadConfig › PORT › rejects "-1"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:51:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:51:61
+      at tests/unit/config/env.test.ts:51:61
+
+  ● loadConfig › PORT › rejects "3.5"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:51:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:51:61
+      at tests/unit/config/env.test.ts:51:61
+
+  ● loadConfig › PORT › rejects "abc"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:51:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:51:61
+      at tests/unit/config/env.test.ts:51:61
+
+  ● loadConfig › PORT › rejects ""
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:51:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:51:61
+      at tests/unit/config/env.test.ts:51:61
+
+  ● loadConfig › PORT › is required
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:55:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:55:63)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:55:63)
+
+  ● loadConfig › MONGODB_URI › accepts mongodb://localhost:27017/events
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:65:24
+
+  ● loadConfig › MONGODB_URI › accepts mongodb://db-1.internal:27017,db-2.internal:27017/events?replicaSet=rs0
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:65:24
+
+  ● loadConfig › MONGODB_URI › accepts mongodb+srv://cluster0.example.mongodb.net/events?retryWrites=true&w=majority
+
+    Not implemented
+
+    [0m [90m 13 |[39m [90m */[39m
+     [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+    [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+     [90m    |[39m         [31m[1m^[22m[39m
+     [90m 16 |[39m }
+     [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:65:24
+
+  ● loadConfig › MONGODB_URI › rejects ""
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /MONGODB_URI/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:74:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:74:64
+      at tests/unit/config/env.test.ts:74:64
+
+  ● loadConfig › MONGODB_URI › rejects "localhost:27017/events"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /MONGODB_URI/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:74:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:74:64
+      at tests/unit/config/env.test.ts:74:64
+
+  ● loadConfig › MONGODB_URI › rejects "http://localhost:27017"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /MONGODB_URI/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:74:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:74:64
+      at tests/unit/config/env.test.ts:74:64
+
+  ● loadConfig › MONGODB_URI › rejects "postgres://localhost/events"
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /MONGODB_URI/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:74:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at tests/unit/config/env.test.ts:74:64
+      at tests/unit/config/env.test.ts:74:64
+
+  ● loadConfig › MONGODB_URI › is required
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /MONGODB_URI/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at tests/unit/config/env.test.ts:78:30
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:78:70)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:78:70)
+
+  ● loadConfig › reports every invalid variable in a single error
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /PORT/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at load (tests/unit/config/env.test.ts:83:34)
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:85:18)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:85:18)
+
+  ● loadConfig › never includes the rejected values in the error message
+
+    expect(received).toThrow(expected)
+
+    Expected pattern: /MONGODB_URI/
+    Received message: "Not implemented"
+
+        [0m [90m 13 |[39m [90m */[39m
+         [90m 14 |[39m [36mexport[39m [36mfunction[39m loadConfig(_env[33m:[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m string [33m|[39m undefined[33m>[39m)[33m:[39m [33mAppConfig[39m {
+        [31m[1m>[22m[39m[90m 15 |[39m   [36mthrow[39m [36mnew[39m [33mError[39m([32m'Not implemented'[39m)[33m;[39m
+         [90m    |[39m         [31m[1m^[22m[39m
+         [90m 16 |[39m }
+         [90m 17 |[39m[0m
+
+      at loadConfig (src/config/env.ts:15:9)
+      at load (tests/unit/config/env.test.ts:93:17)
+      at Object.<anonymous> (node_modules/expect/build/index.js:1824:9)
+      at Object.throwingMatcher [as toThrow] (node_modules/expect/build/index.js:2235:93)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:95:18)
+      at Object.<anonymous> (tests/unit/config/env.test.ts:95:18)
+
+FAIL tests/integration/server/start-server.test.ts
+  ● startServer › connects to the database and then serves HTTP requests
+
+    Not implemented
+
+    [0m [90m 19 |[39m [90m */[39m
+     [90m 20 |[39m [36mexport[39m [36mfunction[39m startServer(_options[33m:[39m [33mStartServerOptions[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mRunningServer[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 21 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 22 |[39m }
+     [90m 23 |[39m[0m
+
+      at startServer (src/start-server.ts:21:25)
+      at Object.<anonymous> (tests/integration/server/start-server.test.ts:29:31)
+
+  ● startServer › listens on the requested port
+
+    Not implemented
+
+    [0m [90m 19 |[39m [90m */[39m
+     [90m 20 |[39m [36mexport[39m [36mfunction[39m startServer(_options[33m:[39m [33mStartServerOptions[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mRunningServer[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 21 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 22 |[39m }
+     [90m 23 |[39m[0m
+
+      at startServer (src/start-server.ts:21:25)
+      at Object.<anonymous> (tests/integration/server/start-server.test.ts:39:31)
+
+  ● startServer › refuses to start, without listening, when the database is unreachable
+
+    expect(received).rejects.toThrow(expected)
+
+    Expected pattern: /unable to connect to mongodb/i
+    Received message: "Not implemented"
+
+        [0m [90m 19 |[39m [90m */[39m
+         [90m 20 |[39m [36mexport[39m [36mfunction[39m startServer(_options[33m:[39m [33mStartServerOptions[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mRunningServer[39m[33m>[39m {
+        [31m[1m>[22m[39m[90m 21 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+         [90m    |[39m                         [31m[1m^[22m[39m
+         [90m 22 |[39m }
+         [90m 23 |[39m[0m
+
+      at startServer (src/start-server.ts:21:25)
+      at Object.<anonymous> (tests/integration/server/start-server.test.ts:49:33)
+      at Object.toThrow (node_modules/expect/build/index.js:2155:20)
+      at Object.<anonymous> (tests/integration/server/start-server.test.ts:55:36)
+
+  ● startServer › stop › stops accepting HTTP requests and closes the database connection
+
+    Not implemented
+
+    [0m [90m 19 |[39m [90m */[39m
+     [90m 20 |[39m [36mexport[39m [36mfunction[39m startServer(_options[33m:[39m [33mStartServerOptions[39m)[33m:[39m [33mPromise[39m[33m<[39m[33mRunningServer[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 21 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 22 |[39m }
+     [90m 23 |[39m[0m
+
+      at startServer (src/start-server.ts:21:25)
+      at Object.<anonymous> (tests/integration/server/start-server.test.ts:61:40)
+
+FAIL tests/integration/database/connection.test.ts
+  ● database connection › connectToDatabase › opens a connection that reads and writes real data
+
+    Not implemented
+
+    [0m [90m 12 |[39m   _options[33m?[39m[33m:[39m [33mDatabaseConnectionOptions[39m[33m,[39m
+     [90m 13 |[39m )[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 14 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 15 |[39m }
+     [90m 16 |[39m
+     [90m 17 |[39m [90m/** Closes the application's MongoDB connection; safe to call when no connection is open. */[39m[0m
+
+      at connectToDatabase (src/db/connection.ts:14:25)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:37:30)
+
+  ● database connection › connectToDatabase › rejects with a descriptive error when the server is unreachable
+
+    expect(received).rejects.toThrow(expected)
+
+    Expected pattern: /unable to connect to mongodb/i
+    Received message: "Not implemented"
+
+        [0m [90m 12 |[39m   _options[33m?[39m[33m:[39m [33mDatabaseConnectionOptions[39m[33m,[39m
+         [90m 13 |[39m )[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+        [31m[1m>[22m[39m[90m 14 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+         [90m    |[39m                         [31m[1m^[22m[39m
+         [90m 15 |[39m }
+         [90m 16 |[39m
+         [90m 17 |[39m [90m/** Closes the application's MongoDB connection; safe to call when no connection is open. */[39m[0m
+
+      at connectToDatabase (src/db/connection.ts:14:25)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:50:37)
+      at Object.toThrow (node_modules/expect/build/index.js:2155:20)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:50:63)
+
+  ● database connection › connectToDatabase › rejects a malformed connection string
+
+    expect(received).rejects.toThrow(expected)
+
+    Expected pattern: /unable to connect to mongodb/i
+    Received message: "Not implemented"
+
+        [0m [90m 12 |[39m   _options[33m?[39m[33m:[39m [33mDatabaseConnectionOptions[39m[33m,[39m
+         [90m 13 |[39m )[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+        [31m[1m>[22m[39m[90m 14 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+         [90m    |[39m                         [31m[1m^[22m[39m
+         [90m 15 |[39m }
+         [90m 16 |[39m
+         [90m 17 |[39m [90m/** Closes the application's MongoDB connection; safe to call when no connection is open. */[39m[0m
+
+      at connectToDatabase (src/db/connection.ts:14:25)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:57:37)
+      at Object.toThrow (node_modules/expect/build/index.js:2155:20)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:57:85)
+
+  ● database connection › connectToDatabase › never exposes credentials from the connection string in the error
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /unable to connect to mongodb/i
+    Received string:  "Not implemented"
+
+    [0m [90m 68 |[39m       expect(error)[33m.[39mtoBeInstanceOf([33mError[39m)[33m;[39m
+     [90m 69 |[39m       [90m// Prove this is the real connection failure path before checking what it reveals.[39m
+    [31m[1m>[22m[39m[90m 70 |[39m       expect((error [36mas[39m [33mError[39m)[33m.[39mmessage)[33m.[39mtoMatch([35m/unable to connect to mongodb/i[39m)[33m;[39m
+     [90m    |[39m                                        [31m[1m^[22m[39m
+     [90m 71 |[39m       expect((error [36mas[39m [33mError[39m)[33m.[39mmessage)[33m.[39mnot[33m.[39mtoContain(password)[33m;[39m
+     [90m 72 |[39m     })[33m;[39m
+     [90m 73 |[39m   })[33m;[39m[0m
+
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:70:40)
+
+  ● database connection › disconnectFromDatabase › closes an open connection
+
+    Not implemented
+
+    [0m [90m 17 |[39m [90m/** Closes the application's MongoDB connection; safe to call when no connection is open. */[39m
+     [90m 18 |[39m [36mexport[39m [36mfunction[39m disconnectFromDatabase()[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 19 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 20 |[39m }
+     [90m 21 |[39m[0m
+
+      at disconnectFromDatabase (src/db/connection.ts:19:25)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:79:35)
+
+  ● database connection › disconnectFromDatabase › resolves when no connection is open, so shutdown is always safe
+
+    expect(received).resolves.toBeUndefined()
+
+    Received promise rejected instead of resolved
+    Rejected to value: [Error: Not implemented]
+
+    [0m [90m 85 |[39m       expect(mongoose[33m.[39mconnection[33m.[39mreadyState)[33m.[39mtoBe(disconnected)[33m;[39m
+     [90m 86 |[39m
+    [31m[1m>[22m[39m[90m 87 |[39m       [36mawait[39m expect(disconnectFromDatabase())[33m.[39mresolves[33m.[39mtoBeUndefined()[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 88 |[39m     })[33m;[39m
+     [90m 89 |[39m   })[33m;[39m
+     [90m 90 |[39m[0m
+
+      at expect (node_modules/expect/build/index.js:2116:15)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:87:13)
+
+  ● database connection › isolated test replica set › commits every write of a multi-document transaction
+
+    Not implemented
+
+    [0m [90m 12 |[39m   _options[33m?[39m[33m:[39m [33mDatabaseConnectionOptions[39m[33m,[39m
+     [90m 13 |[39m )[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 14 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 15 |[39m }
+     [90m 16 |[39m
+     [90m 17 |[39m [90m/** Closes the application's MongoDB connection; safe to call when no connection is open. */[39m[0m
+
+      at connectToDatabase (src/db/connection.ts:14:25)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:93:30)
+
+  ● database connection › isolated test replica set › rolls back every write when a transaction fails
+
+    Not implemented
+
+    [0m [90m 12 |[39m   _options[33m?[39m[33m:[39m [33mDatabaseConnectionOptions[39m[33m,[39m
+     [90m 13 |[39m )[33m:[39m [33mPromise[39m[33m<[39m[36mvoid[39m[33m>[39m {
+    [31m[1m>[22m[39m[90m 14 |[39m   [36mreturn[39m [33mPromise[39m[33m.[39mreject([36mnew[39m [33mError[39m([32m'Not implemented'[39m))[33m;[39m
+     [90m    |[39m                         [31m[1m^[22m[39m
+     [90m 15 |[39m }
+     [90m 16 |[39m
+     [90m 17 |[39m [90m/** Closes the application's MongoDB connection; safe to call when no connection is open. */[39m[0m
+
+      at connectToDatabase (src/db/connection.ts:14:25)
+      at Object.<anonymous> (tests/integration/database/connection.test.ts:108:30)
+
+Test Suites: 3 failed, 1 passed, 4 total
+Tests:       38 failed, 1 passed, 39 total
+Snapshots:   0 total
+Time:        3.817 s
+Ran all test suites.
+exit: 1
