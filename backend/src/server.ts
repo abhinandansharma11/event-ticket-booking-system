@@ -18,6 +18,7 @@ async function main(): Promise<void> {
     port: config.port,
     mongodbUri: config.mongodbUri,
     auth: config.auth,
+    corsOrigins: config.corsOrigins,
   });
   console.log(`API server listening on port ${server.port} (${config.nodeEnv})`);
 

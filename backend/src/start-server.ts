@@ -15,6 +15,7 @@ export interface StartServerOptions {
   mongodbUri: string;
   connectionOptions?: DatabaseConnectionOptions;
   auth: AuthSettings;
+  corsOrigins?: readonly string[];
 }
 
 export interface RunningServer {
@@ -36,7 +37,10 @@ export async function startServer(options: StartServerOptions): Promise<RunningS
     // Models register themselves when the route modules imported by ./app load, so every
     // model is known here. Constraints such as the unique email index exist before any request.
     await ensureIndexes();
-    server = await listen(createApp({ auth: options.auth }), options.port);
+    server = await listen(
+      createApp({ auth: options.auth, corsOrigins: options.corsOrigins }),
+      options.port,
+    );
   } catch (error) {
     // Don't leave the database connection open when the server can't start. The startup
     // error is the one worth reporting, so a failure while disconnecting must not replace it.
