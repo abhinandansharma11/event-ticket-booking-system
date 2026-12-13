@@ -1,6 +1,5 @@
 import { model, Schema } from 'mongoose';
-
-const wholeNumber = { validator: Number.isInteger, message: '{PATH} must be a whole number' };
+import { wholeNumber } from '../../db/validators';
 
 const eventSchema = new Schema(
   {

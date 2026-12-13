@@ -11,6 +11,9 @@ export const nonBlankString = () => requiredString().trim().min(1, 'must not be 
 
 export const requiredNumber = () => z.number({ error: typeError('number') });
 
+/** A whole number within JavaScript's safe integer range (zod's int() enforces both). */
+export const wholeNumber = () => requiredNumber().int('must be a whole number');
+
 /**
  * A MongoDB id as it appears in a URL: exactly 24 hexadecimal characters. Stricter than
  * mongoose's isValidObjectId, which also accepts any 12-character string.

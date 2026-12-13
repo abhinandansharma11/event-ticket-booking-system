@@ -4,6 +4,7 @@ import {
   objectIdString,
   requiredNumber,
   requiredString,
+  wholeNumber,
 } from '../../http/schema-fields';
 import { isWholeMinorUnits } from './money';
 
@@ -40,7 +41,7 @@ export const createEventSchema = z.strictObject({
   category: nonBlankString(),
   dateTime: dateTime(),
   ticketPrice: priceAmount(),
-  seatsAvailable: requiredNumber().int('must be a whole number').min(0, 'must not be negative'),
+  seatsAvailable: wholeNumber().min(0, 'must not be negative'),
 });
 
 /**
@@ -50,6 +51,11 @@ export const createEventSchema = z.strictObject({
 export const updateEventSchema = createEventSchema
   .partial()
   .refine((changes) => Object.keys(changes).length > 0, 'must include at least one field');
+
+/** POST /api/events/:id/add-seats body: seats are only ever added, never set to a total. */
+export const addSeatsSchema = z.strictObject({
+  seats: wholeNumber().min(1, 'must be at least 1'),
+});
 
 /** Route parameters of the endpoints that address one event. */
 export const eventIdParamsSchema = z.object({ id: objectIdString() });

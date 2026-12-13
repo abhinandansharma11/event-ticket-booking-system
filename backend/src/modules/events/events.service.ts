@@ -1,6 +1,8 @@
 import { escapeRegex } from '../../db/escape-regex';
+import { runInTransaction } from '../../db/transaction';
 import { isDuplicateKeyError } from '../../db/errors';
 import { ConflictError, NotFoundError } from '../../errors/app-error';
+import { BookingModel } from '../bookings/booking.model';
 import { EventModel } from './event.model';
 import type { CreateEventInput, EventSearchFilters, UpdateEventInput } from './event.schemas';
 import { fromMinorUnits, toMinorUnits } from './money';
@@ -63,12 +65,39 @@ export async function updateEvent(
 }
 
 /**
- * Booking note: bookings do not exist yet. Before they do, this must refuse to delete an
- * event that still has confirmed bookings (see the todo in the deletion tests).
+ * Deletes an event that has no confirmed bookings. It runs in a transaction because a
+ * booking also writes to the event: whichever commits first wins and the other is retried,
+ * so a booking can never be left pointing at a deleted event.
  */
 export async function deleteEvent(id: string): Promise<void> {
-  const { deletedCount } = await EventModel.deleteOne({ _id: id });
-  if (deletedCount === 0) throw eventNotFound(id);
+  await runInTransaction(async (session) => {
+    const event = await EventModel.findOneAndDelete({ _id: id }, { session });
+    if (!event) throw eventNotFound(id);
+
+    const booked = await BookingModel.exists({ event: id, status: 'confirmed' }).session(session);
+    if (booked) {
+      throw new ConflictError(
+        'EVENT_HAS_BOOKINGS',
+        'This event has confirmed bookings and cannot be deleted',
+      );
+    }
+  });
+}
+
+/**
+ * Adds seats with an atomic increment, so concurrent additions and bookings all count.
+ * The total must stay a safe integer, beyond which numbers lose precision.
+ */
+export async function addSeats(id: string, seats: number): Promise<PublicEvent> {
+  const event = await EventModel.findOneAndUpdate(
+    { _id: id, seatsAvailable: { $lte: Number.MAX_SAFE_INTEGER - seats } },
+    { $inc: { seatsAvailable: seats } },
+    { returnDocument: 'after' },
+  );
+  if (event) return toPublicEvent(event);
+
+  if (!(await EventModel.exists({ _id: id }))) throw eventNotFound(id);
+  throw new ConflictError('SEAT_LIMIT_EXCEEDED', 'Adding these seats would exceed the seat limit');
 }
 
 /**
@@ -102,7 +131,7 @@ export async function findUpcomingEvents(
 
 const containing = (text: string) => ({ $regex: escapeRegex(text), $options: 'i' });
 
-const eventNotFound = (id: string) =>
+export const eventNotFound = (id: string) =>
   new NotFoundError('EVENT_NOT_FOUND', `No event exists with the id ${id}`);
 
 /** Turns a duplicate-code write error into a 409; any other error is returned unchanged. */

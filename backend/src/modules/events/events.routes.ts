@@ -1,14 +1,23 @@
 import { Router } from 'express';
 import { validate } from '../../http/validate';
-import { authenticate, requireRole } from '../auth/auth.middleware';
+import { authenticate, getAuthenticatedUser, requireRole } from '../auth/auth.middleware';
 import type { AuthSettings } from '../auth/auth.settings';
+import { bookTicketsSchema } from '../bookings/booking.schemas';
+import { bookTickets } from '../bookings/bookings.service';
 import {
+  addSeatsSchema,
   createEventSchema,
   eventIdParamsSchema,
   searchEventsSchema,
   updateEventSchema,
 } from './event.schemas';
-import { createEvent, deleteEvent, findUpcomingEvents, updateEvent } from './events.service';
+import {
+  addSeats,
+  createEvent,
+  deleteEvent,
+  findUpcomingEvents,
+  updateEvent,
+} from './events.service';
 
 export function createEventsRouter(settings: AuthSettings): Router {
   const router = Router();
@@ -39,6 +48,23 @@ export function createEventsRouter(settings: AuthSettings): Router {
     const { id } = validate(eventIdParamsSchema, req.params);
     await deleteEvent(id);
     res.status(204).end();
+  });
+
+  router.post('/:id/book', async (req, res) => {
+    const { id } = validate(eventIdParamsSchema, req.params);
+    const { tickets } = validate(bookTicketsSchema, req.body);
+    const booking = await bookTickets({
+      userId: getAuthenticatedUser(res).id,
+      eventId: id,
+      tickets,
+    });
+    res.status(201).json({ booking });
+  });
+
+  router.post('/:id/add-seats', requireRole('admin'), async (req, res) => {
+    const { id } = validate(eventIdParamsSchema, req.params);
+    const { seats } = validate(addSeatsSchema, req.body);
+    res.json({ event: await addSeats(id, seats) });
   });
 
   return router;
