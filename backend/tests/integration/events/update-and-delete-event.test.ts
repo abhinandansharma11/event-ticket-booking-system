@@ -281,8 +281,7 @@ describe('event update and deletion', () => {
       expectError(await deleteEvent('not-an-id'), 400, 'VALIDATION_ERROR');
     });
 
-    // Bookings do not exist yet: the booking cycle decides and tests what happens here.
-    it.todo('rejects deleting an event that still has confirmed bookings');
+    // Deleting an event that has bookings is tested with the bookings, in book-tickets.test.ts.
   });
 
   describe('access control', () => {
