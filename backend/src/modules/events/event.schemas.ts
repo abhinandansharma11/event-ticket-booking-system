@@ -1,5 +1,10 @@
 import { z } from 'zod';
-import { nonBlankString, requiredNumber, requiredString } from '../../http/schema-fields';
+import {
+  nonBlankString,
+  objectIdString,
+  requiredNumber,
+  requiredString,
+} from '../../http/schema-fields';
 import { isWholeMinorUnits } from './money';
 
 /**
@@ -37,6 +42,17 @@ export const createEventSchema = z.strictObject({
   ticketPrice: priceAmount(),
   seatsAvailable: requiredNumber().int('must be a whole number').min(0, 'must not be negative'),
 });
+
+/**
+ * PUT /api/events/:id body: any of the creation fields, at least one, each with the creation
+ * rules. Ids and unknown fields stay rejected, so they cannot be overwritten.
+ */
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((changes) => Object.keys(changes).length > 0, 'must include at least one field');
+
+/** Route parameters of the endpoints that address one event. */
+export const eventIdParamsSchema = z.object({ id: objectIdString() });
 
 /** A single query-string value; a repeated parameter arrives as an array and is rejected. */
 const queryValue = () => z.string({ error: 'must be given once, as a single value' });
@@ -82,4 +98,5 @@ export const searchEventsSchema = z
   });
 
 export type CreateEventInput = z.output<typeof createEventSchema>;
+export type UpdateEventInput = z.output<typeof updateEventSchema>;
 export type EventSearchFilters = z.output<typeof searchEventsSchema>;

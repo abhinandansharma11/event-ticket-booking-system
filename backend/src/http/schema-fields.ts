@@ -10,3 +10,9 @@ export const requiredString = () => z.string({ error: typeError('string') });
 export const nonBlankString = () => requiredString().trim().min(1, 'must not be blank');
 
 export const requiredNumber = () => z.number({ error: typeError('number') });
+
+/**
+ * A MongoDB id as it appears in a URL: exactly 24 hexadecimal characters. Stricter than
+ * mongoose's isValidObjectId, which also accepts any 12-character string.
+ */
+export const objectIdString = () => requiredString().regex(/^[0-9a-f]{24}$/i, 'must be a valid id');

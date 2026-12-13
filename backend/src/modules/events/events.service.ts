@@ -1,8 +1,8 @@
 import { escapeRegex } from '../../db/escape-regex';
 import { isDuplicateKeyError } from '../../db/errors';
-import { ConflictError } from '../../errors/app-error';
+import { ConflictError, NotFoundError } from '../../errors/app-error';
 import { EventModel } from './event.model';
-import type { CreateEventInput, EventSearchFilters } from './event.schemas';
+import type { CreateEventInput, EventSearchFilters, UpdateEventInput } from './event.schemas';
 import { fromMinorUnits, toMinorUnits } from './money';
 
 export interface PublicEvent {
@@ -28,14 +28,47 @@ export async function createEvent({
     });
     return toPublicEvent(event);
   } catch (error) {
-    if (isDuplicateKeyError(error, 'code')) {
-      throw new ConflictError(
-        'EVENT_CODE_ALREADY_EXISTS',
-        `An event with the code ${details.code} already exists`,
-      );
-    }
-    throw error;
+    throw asCodeConflict(error, details.code);
   }
+}
+
+/**
+ * Applies the given changes in one atomic write: either all of them are stored or none.
+ * Code uniqueness is again left to the unique index, which also covers concurrent updates;
+ * an event keeping its own code does not conflict with itself.
+ *
+ * Booking note: seatsAvailable is overwritten as given. Once bookings change seats too,
+ * an admin edit can race with them; revisit this when booking is implemented.
+ */
+export async function updateEvent(
+  id: string,
+  { ticketPrice, ...details }: UpdateEventInput,
+): Promise<PublicEvent> {
+  try {
+    const event = await EventModel.findByIdAndUpdate(
+      id,
+      {
+        $set: {
+          ...details,
+          ...(ticketPrice !== undefined && { ticketPriceInMinorUnits: toMinorUnits(ticketPrice) }),
+        },
+      },
+      { returnDocument: 'after', runValidators: true },
+    );
+    if (!event) throw eventNotFound(id);
+    return toPublicEvent(event);
+  } catch (error) {
+    throw asCodeConflict(error, details.code);
+  }
+}
+
+/**
+ * Booking note: bookings do not exist yet. Before they do, this must refuse to delete an
+ * event that still has confirmed bookings (see the todo in the deletion tests).
+ */
+export async function deleteEvent(id: string): Promise<void> {
+  const { deletedCount } = await EventModel.deleteOne({ _id: id });
+  if (deletedCount === 0) throw eventNotFound(id);
 }
 
 /**
@@ -68,6 +101,18 @@ export async function findUpcomingEvents(
 }
 
 const containing = (text: string) => ({ $regex: escapeRegex(text), $options: 'i' });
+
+const eventNotFound = (id: string) =>
+  new NotFoundError('EVENT_NOT_FOUND', `No event exists with the id ${id}`);
+
+/** Turns a duplicate-code write error into a 409; any other error is returned unchanged. */
+function asCodeConflict(error: unknown, code: string | undefined): unknown {
+  if (!isDuplicateKeyError(error, 'code')) return error;
+  return new ConflictError(
+    'EVENT_CODE_ALREADY_EXISTS',
+    `An event with the code ${code} already exists`,
+  );
+}
 
 function toPublicEvent(event: {
   id: string;
