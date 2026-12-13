@@ -1,4 +1,6 @@
+import { randomUUID } from 'node:crypto';
 import mongoose from 'mongoose';
+import { UserModel } from '../../../src/modules/users/user.model';
 import { startServer, type RunningServer } from '../../../src/start-server';
 import { getUnusedPort, occupyPort } from '../../helpers/network';
 import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
@@ -6,6 +8,12 @@ import { startTestDatabase, type TestDatabase } from '../../helpers/test-databas
 const { connected, disconnected } = mongoose.ConnectionStates;
 
 const healthUrl = (port: number) => `http://127.0.0.1:${port}/api/health`;
+
+const withDatabaseName = (uri: string, databaseName: string) => {
+  const url = new URL(uri);
+  url.pathname = `/${databaseName}`;
+  return url.toString();
+};
 
 describe('startServer', () => {
   let testDatabase: TestDatabase;
@@ -67,6 +75,18 @@ describe('startServer', () => {
     } finally {
       await occupied.release();
     }
+  });
+
+  it('creates the unique email index before accepting requests', async () => {
+    // A database of its own, so no earlier test can already have built the index.
+    const mongodbUri = withDatabaseName(testDatabase.uri, `indexes-${randomUUID()}`);
+
+    server = await startServer({ port: 0, mongodbUri });
+
+    const indexes = await UserModel.collection.indexes();
+    expect(indexes).toEqual(
+      expect.arrayContaining([expect.objectContaining({ key: { email: 1 }, unique: true })]),
+    );
   });
 
   describe('stop', () => {

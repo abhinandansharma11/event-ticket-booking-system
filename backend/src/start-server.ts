@@ -5,6 +5,7 @@ import { createApp } from './app';
 import {
   connectToDatabase,
   disconnectFromDatabase,
+  ensureIndexes,
   type DatabaseConnectionOptions,
 } from './db/connection';
 
@@ -22,14 +23,17 @@ export interface RunningServer {
 }
 
 /**
- * Connects to the database first and only then starts accepting HTTP requests,
- * so the API never serves traffic without a working database.
+ * Connects to the database and creates its indexes first, and only then starts accepting
+ * HTTP requests, so the API never serves traffic without a working, constrained database.
  */
 export async function startServer(options: StartServerOptions): Promise<RunningServer> {
   await connectToDatabase(options.mongodbUri, options.connectionOptions);
 
   let server: Server;
   try {
+    // Models register themselves when the route modules imported by ./app load, so every
+    // model is known here. Constraints such as the unique email index exist before any request.
+    await ensureIndexes();
     server = await listen(createApp(), options.port);
   } catch (error) {
     // Don't leave the database connection open when the server can't start. The startup
