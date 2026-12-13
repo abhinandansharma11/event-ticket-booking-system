@@ -65,20 +65,21 @@ export async function updateEvent(
 }
 
 /**
- * Deletes an event that has no confirmed bookings. It runs in a transaction because a
- * booking also writes to the event: whichever commits first wins and the other is retried,
- * so a booking can never be left pointing at a deleted event.
+ * Deletes an event that has never been booked. Bookings, confirmed or cancelled, are the
+ * record of who paid what and must keep pointing at their event, so an event with any
+ * booking is kept. This runs in a transaction because a booking also writes to the event:
+ * whichever commits first wins and the other is retried, so a booking can never be left
+ * pointing at a deleted event.
  */
 export async function deleteEvent(id: string): Promise<void> {
   await runInTransaction(async (session) => {
     const event = await EventModel.findOneAndDelete({ _id: id }, { session });
     if (!event) throw eventNotFound(id);
 
-    const booked = await BookingModel.exists({ event: id, status: 'confirmed' }).session(session);
-    if (booked) {
+    if (await BookingModel.exists({ event: id }).session(session)) {
       throw new ConflictError(
         'EVENT_HAS_BOOKINGS',
-        'This event has confirmed bookings and cannot be deleted',
+        'This event has bookings and cannot be deleted',
       );
     }
   });

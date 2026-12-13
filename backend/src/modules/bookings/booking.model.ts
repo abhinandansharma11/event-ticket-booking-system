@@ -12,11 +12,15 @@ const bookingSchema = new Schema(
     totalPriceInMinorUnits: { type: Number, required: true, min: 0, validate: wholeNumber },
     status: { type: String, enum: BOOKING_STATUSES, required: true, default: 'confirmed' },
     bookedAt: { type: Date, required: true },
+    // Set when the owner cancels; the booking itself is kept as history.
+    cancelledAt: { type: Date },
   },
   { timestamps: true },
 );
 
-// Deleting an event checks for its confirmed bookings.
-bookingSchema.index({ event: 1, status: 1 });
+// My Bookings: one user's bookings, newest first.
+bookingSchema.index({ user: 1, bookedAt: -1, _id: -1 });
+// Deleting an event checks whether it has any bookings.
+bookingSchema.index({ event: 1 });
 
 export const BookingModel = model('Booking', bookingSchema);

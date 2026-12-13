@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { idParamsSchema } from '../../http/schema-fields';
 import { validate } from '../../http/validate';
 import { authenticate, getAuthenticatedUser, requireRole } from '../auth/auth.middleware';
 import type { AuthSettings } from '../auth/auth.settings';
@@ -7,7 +8,6 @@ import { bookTickets } from '../bookings/bookings.service';
 import {
   addSeatsSchema,
   createEventSchema,
-  eventIdParamsSchema,
   searchEventsSchema,
   updateEventSchema,
 } from './event.schemas';
@@ -39,19 +39,19 @@ export function createEventsRouter(settings: AuthSettings): Router {
   });
 
   router.put('/:id', requireRole('admin'), async (req, res) => {
-    const { id } = validate(eventIdParamsSchema, req.params);
+    const { id } = validate(idParamsSchema, req.params);
     const event = await updateEvent(id, validate(updateEventSchema, req.body));
     res.json({ event });
   });
 
   router.delete('/:id', requireRole('admin'), async (req, res) => {
-    const { id } = validate(eventIdParamsSchema, req.params);
+    const { id } = validate(idParamsSchema, req.params);
     await deleteEvent(id);
     res.status(204).end();
   });
 
   router.post('/:id/book', async (req, res) => {
-    const { id } = validate(eventIdParamsSchema, req.params);
+    const { id } = validate(idParamsSchema, req.params);
     const { tickets } = validate(bookTicketsSchema, req.body);
     const booking = await bookTickets({
       userId: getAuthenticatedUser(res).id,
@@ -62,7 +62,7 @@ export function createEventsRouter(settings: AuthSettings): Router {
   });
 
   router.post('/:id/add-seats', requireRole('admin'), async (req, res) => {
-    const { id } = validate(eventIdParamsSchema, req.params);
+    const { id } = validate(idParamsSchema, req.params);
     const { seats } = validate(addSeatsSchema, req.body);
     res.json({ event: await addSeats(id, seats) });
   });

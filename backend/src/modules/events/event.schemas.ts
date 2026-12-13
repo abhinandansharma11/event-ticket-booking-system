@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import {
   nonBlankString,
-  objectIdString,
   requiredNumber,
   requiredString,
   wholeNumber,
@@ -56,9 +55,6 @@ export const updateEventSchema = createEventSchema
 export const addSeatsSchema = z.strictObject({
   seats: wholeNumber().min(1, 'must be at least 1'),
 });
-
-/** Route parameters of the endpoints that address one event. */
-export const eventIdParamsSchema = z.object({ id: objectIdString() });
 
 /** A single query-string value; a repeated parameter arrives as an array and is rejected. */
 const queryValue = () => z.string({ error: 'must be given once, as a single value' });

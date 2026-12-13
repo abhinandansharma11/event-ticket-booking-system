@@ -19,3 +19,6 @@ export const wholeNumber = () => requiredNumber().int('must be a whole number');
  * mongoose's isValidObjectId, which also accepts any 12-character string.
  */
 export const objectIdString = () => requiredString().regex(/^[0-9a-f]{24}$/i, 'must be a valid id');
+
+/** Route parameters of endpoints that address one record by id, e.g. /api/events/:id. */
+export const idParamsSchema = z.object({ id: objectIdString() });

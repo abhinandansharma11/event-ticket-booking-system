@@ -2,6 +2,7 @@ import express, { type Express } from 'express';
 import { errorHandler } from './http/error-handler';
 import { createAuthRouter } from './modules/auth/auth.routes';
 import type { AuthSettings } from './modules/auth/auth.settings';
+import { createBookingsRouter } from './modules/bookings/bookings.routes';
 import { createEventsRouter } from './modules/events/events.routes';
 
 /** Everything the application needs from its environment, passed in rather than read globally. */
@@ -26,6 +27,7 @@ export function createApp(options: AppOptions): Express {
 
   app.use('/api/auth', createAuthRouter(options.auth));
   app.use('/api/events', createEventsRouter(options.auth));
+  app.use('/api/bookings', createBookingsRouter(options.auth));
 
   // Registered last so it receives errors from every route above.
   app.use(errorHandler);
