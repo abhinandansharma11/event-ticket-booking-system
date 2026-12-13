@@ -34,6 +34,47 @@ describe('loadConfig', () => {
       port: 8080,
       mongodbUri: LOCAL_MONGODB_URI,
       auth: { jwtSecret, jwtExpiresInSeconds: 900 },
+      corsOrigins: [],
+    });
+  });
+
+  describe('CORS_ORIGINS', () => {
+    const corsOrigins = (value: string | undefined) =>
+      loadConfig(buildEnv({ CORS_ORIGINS: value })).corsOrigins;
+
+    it.each([undefined, '', '   '])('allows no cross-origin requests when it is %p', (value) => {
+      expect(corsOrigins(value)).toEqual([]);
+    });
+
+    it.each<[string, string[]]>([
+      ['http://localhost:5173', ['http://localhost:5173']],
+      [
+        'https://tickets.example.com,http://localhost:5173',
+        ['https://tickets.example.com', 'http://localhost:5173'],
+      ],
+      [
+        ' https://tickets.example.com , http://localhost:5173 ,',
+        ['https://tickets.example.com', 'http://localhost:5173'],
+      ],
+      ['https://tickets.example.com/', ['https://tickets.example.com']],
+      ['HTTPS://Tickets.Example.COM', ['https://tickets.example.com']],
+      ['https://tickets.example.com:443', ['https://tickets.example.com']],
+      ['https://tickets.example.com,https://tickets.example.com/', ['https://tickets.example.com']],
+    ])('reads %p as the origins %p', (value, expected) => {
+      expect(corsOrigins(value)).toEqual(expected);
+    });
+
+    it.each([
+      ['a wildcard', '*'],
+      ['an origin without a scheme', 'localhost:5173'],
+      ['a non-web scheme', 'ftp://files.example.com'],
+      ['an origin with a path', 'https://tickets.example.com/app'],
+      ['an origin with a query', 'https://tickets.example.com?x=1'],
+      ['an origin with credentials', 'https://user:secret@tickets.example.com'],
+      ['text that is not a URL', 'tickets'],
+      ['a list with one invalid entry', 'https://tickets.example.com,*'],
+    ])('rejects %s', (_case, value) => {
+      expect(() => loadConfig(buildEnv({ CORS_ORIGINS: value }))).toThrow(/CORS_ORIGINS/);
     });
   });
 

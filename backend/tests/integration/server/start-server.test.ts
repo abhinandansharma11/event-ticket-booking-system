@@ -43,6 +43,20 @@ describe('startServer', () => {
     expect(response.status).toBe(200);
   });
 
+  it('applies the configured CORS origins to the running server', async () => {
+    const origin = `https://${randomUUID().slice(0, 8)}.tickets.test`;
+    server = await startServer({
+      auth,
+      port: 0,
+      mongodbUri: testDatabase.uri,
+      corsOrigins: [origin],
+    });
+
+    const response = await fetch(healthUrl(server.port), { headers: { Origin: origin } });
+
+    expect(response.headers.get('access-control-allow-origin')).toBe(origin);
+  });
+
   it('listens on the requested port', async () => {
     const port = await getUnusedPort();
 
