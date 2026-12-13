@@ -13,9 +13,18 @@ export interface AppConfig {
 
 const MIN_PORT = 1;
 const MAX_PORT = 65_535;
+/** Rejects short, guessable secrets; .env.example shows how to generate a 48-byte random one. */
+const MIN_JWT_SECRET_LENGTH = 32;
 
 /** Environment variables are always strings, so the only way this can fail is a missing value. */
 const requiredString = () => z.string({ error: 'is required' });
+
+/** Digits only, converted to a number that must be a safe integer (no precision loss). */
+const wholeNumber = () =>
+  requiredString()
+    .regex(/^\d+$/, 'must be a whole number')
+    .transform(Number)
+    .pipe(z.int('must be a whole number within the safe integer range'));
 
 const envSchema = z.object({
   NODE_ENV: z
@@ -23,19 +32,21 @@ const envSchema = z.object({
       error: 'must be one of: development, test, production',
     })
     .default('development'),
-  PORT: requiredString()
-    .regex(/^\d+$/, 'must be a whole number')
-    .transform(Number)
-    .pipe(
-      z
-        .number()
-        .min(MIN_PORT, `must be between ${MIN_PORT} and ${MAX_PORT}`)
-        .max(MAX_PORT, `must be between ${MIN_PORT} and ${MAX_PORT}`),
-    ),
+  PORT: wholeNumber().pipe(
+    z
+      .number()
+      .min(MIN_PORT, `must be between ${MIN_PORT} and ${MAX_PORT}`)
+      .max(MAX_PORT, `must be between ${MIN_PORT} and ${MAX_PORT}`),
+  ),
   MONGODB_URI: requiredString().regex(
     /^mongodb(\+srv)?:\/\/\S+$/,
     'must be a MongoDB connection string starting with mongodb:// or mongodb+srv://',
   ),
+  JWT_SECRET: requiredString().min(
+    MIN_JWT_SECRET_LENGTH,
+    `must be at least ${MIN_JWT_SECRET_LENGTH} characters`,
+  ),
+  JWT_EXPIRES_IN_SECONDS: wholeNumber().pipe(z.number().min(1, 'must be at least 1 second')),
 });
 
 /**
@@ -52,12 +63,11 @@ export function loadConfig(env: Record<string, string | undefined>): AppConfig {
     throw new Error(`Invalid environment configuration:\n  - ${problems.join('\n  - ')}`);
   }
 
-  const { NODE_ENV, PORT, MONGODB_URI } = result.data;
+  const { NODE_ENV, PORT, MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN_SECONDS } = result.data;
   return {
     nodeEnv: NODE_ENV,
     port: PORT,
     mongodbUri: MONGODB_URI,
-    // RED placeholder: JWT_SECRET and JWT_EXPIRES_IN_SECONDS are read and validated in the GREEN step.
-    auth: { jwtSecret: '', jwtExpiresInSeconds: 0 },
+    auth: { jwtSecret: JWT_SECRET, jwtExpiresInSeconds: JWT_EXPIRES_IN_SECONDS },
   };
 }

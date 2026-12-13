@@ -1,6 +1,6 @@
 import express, { type Express } from 'express';
 import { errorHandler } from './http/error-handler';
-import { authRouter } from './modules/auth/auth.routes';
+import { createAuthRouter } from './modules/auth/auth.routes';
 import type { AuthSettings } from './modules/auth/auth.settings';
 
 /** Everything the application needs from its environment, passed in rather than read globally. */
@@ -14,7 +14,7 @@ export interface AppOptions {
  * Keeping this separate from `server.ts` lets tests exercise the full request
  * pipeline in-process with Supertest, with no open ports or startup side effects.
  */
-export function createApp(_options: AppOptions): Express {
+export function createApp(options: AppOptions): Express {
   const app = express();
   app.use(express.json());
 
@@ -23,7 +23,7 @@ export function createApp(_options: AppOptions): Express {
     res.json({ status: 'ok' });
   });
 
-  app.use('/api/auth', authRouter);
+  app.use('/api/auth', createAuthRouter(options.auth));
 
   // Registered last so it receives errors from every route above.
   app.use(errorHandler);
