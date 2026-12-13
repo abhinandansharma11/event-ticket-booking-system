@@ -1,7 +1,8 @@
+import { escapeRegex } from '../../db/escape-regex';
 import { isDuplicateKeyError } from '../../db/errors';
 import { ConflictError } from '../../errors/app-error';
 import { EventModel } from './event.model';
-import type { CreateEventInput } from './event.schemas';
+import type { CreateEventInput, EventSearchFilters } from './event.schemas';
 import { fromMinorUnits, toMinorUnits } from './money';
 
 export interface PublicEvent {
@@ -36,6 +37,37 @@ export async function createEvent({
     throw error;
   }
 }
+
+/**
+ * Upcoming events (starting after `now`, sold out or not) that match every given filter,
+ * soonest first. Filtering and sorting run in MongoDB. Text is matched literally:
+ * name and venue anywhere in the value, category as the whole value, all ignoring case.
+ * Ranges include their boundaries.
+ */
+export async function findUpcomingEvents(
+  { name, venue, category, from, to, minPrice, maxPrice }: EventSearchFilters = {},
+  now: Date = new Date(),
+): Promise<PublicEvent[]> {
+  const startsAt: Record<string, Date> = { $gt: now };
+  if (from) startsAt.$gte = from;
+  if (to) startsAt.$lte = to;
+
+  const price: Record<string, number> = {};
+  if (minPrice !== undefined) price.$gte = toMinorUnits(minPrice);
+  if (maxPrice !== undefined) price.$lte = toMinorUnits(maxPrice);
+
+  const events = await EventModel.find({
+    dateTime: startsAt,
+    ...(name && { name: containing(name) }),
+    ...(venue && { venue: containing(venue) }),
+    ...(category && { category: { $regex: `^${escapeRegex(category)}$`, $options: 'i' } }),
+    ...(Object.keys(price).length > 0 && { ticketPriceInMinorUnits: price }),
+  }).sort({ dateTime: 1, _id: 1 });
+
+  return events.map(toPublicEvent);
+}
+
+const containing = (text: string) => ({ $regex: escapeRegex(text), $options: 'i' });
 
 function toPublicEvent(event: {
   id: string;

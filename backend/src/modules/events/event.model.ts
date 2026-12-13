@@ -18,4 +18,7 @@ const eventSchema = new Schema(
   { timestamps: true },
 );
 
+// Listing and search filter on "starts after now" and sort by start time.
+eventSchema.index({ dateTime: 1 });
+
 export const EventModel = model('Event', eventSchema);
