@@ -27,9 +27,10 @@ describe('POST /api/events', () => {
   let testDatabase: TestDatabase;
   let admin: LoggedInUser;
 
-  const createEvent = (body: object, token: string | undefined = admin.token) => {
+  /** Sends as the admin by default; pass `null` to send no Authorization header at all. */
+  const createEvent = (body: object, token: string | null = admin.token) => {
     const call = request(app).post(EVENTS_URL);
-    return (token === undefined ? call : call.set('Authorization', `Bearer ${token}`)).send(body);
+    return (token === null ? call : call.set('Authorization', `Bearer ${token}`)).send(body);
   };
 
   const expectError = (response: Response, status: number, code: string) => {
@@ -152,7 +153,7 @@ describe('POST /api/events', () => {
 
   describe('access control', () => {
     it('returns 401 without a token and stores nothing', async () => {
-      expectError(await createEvent(buildEventInput(), undefined), 401, 'AUTHENTICATION_REQUIRED');
+      expectError(await createEvent(buildEventInput(), null), 401, 'AUTHENTICATION_REQUIRED');
       expect(await countStoredEvents()).toBe(0);
     });
 
