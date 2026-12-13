@@ -270,4 +270,40 @@ describe('POST /api/auth/register', () => {
       expect(await usersCollection().countDocuments({ role: 'admin' })).toBe(0);
     });
   });
+
+  describe('with a malformed JSON body', () => {
+    /** Valid details serialised as JSON, then broken in a specific way. */
+    const malformed: [string, (json: string) => string][] = [
+      ['is cut off before the end', (json) => json.slice(0, -1)],
+      ['has a trailing comma', (json) => json.replace(/}$/, ',}')],
+      ['uses single quotes', (json) => json.replaceAll('"', "'")],
+      ['has an unquoted key', (json) => json.replace('"name"', 'name')],
+    ];
+
+    it.each(malformed)(
+      'returns 400 without revealing parser details when the body %s',
+      async (_case, breakJson) => {
+        const details = buildRegistration();
+        const rawBody = breakJson(JSON.stringify(details));
+
+        const response = await request(app)
+          .post(REGISTER_URL)
+          .set('Content-Type', 'application/json')
+          .send(rawBody);
+
+        expect(response.status).toBe(400);
+        expect(response.headers['content-type']).toMatch(/application\/json/);
+        expect(response.body).toEqual({
+          error: { code: 'INVALID_JSON', message: expect.any(String) as string },
+        });
+
+        // Neither the submitted data nor the JSON parser's internals may be echoed back.
+        const text = response.text;
+        expect(text).not.toContain(details.password);
+        expect(text).not.toContain(details.email);
+        expect(text).not.toMatch(/SyntaxError|Unexpected token|JSON\.parse|position \d+|\n\s+at /);
+        expect(await countStoredUsers()).toBe(0);
+      },
+    );
+  });
 });
