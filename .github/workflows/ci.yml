@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only token: CI only needs to fetch the code. Jobs that need more (e.g. deployment)
+# must ask for it explicitly.
+permissions:
+  contents: read
+
+# A newer push to the same pull request makes older runs pointless; runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      # mongodb-memory-server downloads mongod here instead of node_modules/.cache, which
+      # `npm ci` deletes, so the binary can be cached between runs. No Atlas access is needed:
+      # tests start their own throwaway replica set.
+      MONGOMS_DOWNLOAD_DIR: ${{ runner.temp }}/mongodb-binaries
+
+    steps:
+      # Actions are pinned to full commit SHAs (tags can be moved); the comment shows the release.
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Cache MongoDB binaries
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/mongodb-binaries
+          # The mongod version is decided by the locked mongodb-memory-server version.
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('backend/package-lock.json') }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Run tests with coverage
+        run: npm run test:coverage -- --ci
+
+      - name: Upload coverage report
+        # Also upload after failing tests, so the report can help explain the failure.
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-coverage
+          path: backend/coverage/
+          retention-days: 14
+
+      - name: Build
+        run: npm run build
+
+  # Planned additions:
+  #   frontend: the same checks for the React app (working-directory: frontend).
+  #   deploy:   needs: [backend, frontend], runs only on pushes to main, so production is
+  #             deployed only after every check has passed.
