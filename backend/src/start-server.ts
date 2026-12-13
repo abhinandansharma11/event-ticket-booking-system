@@ -1,4 +1,12 @@
-import type { DatabaseConnectionOptions } from './db/connection';
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import type { Express } from 'express';
+import { createApp } from './app';
+import {
+  connectToDatabase,
+  disconnectFromDatabase,
+  type DatabaseConnectionOptions,
+} from './db/connection';
 
 export interface StartServerOptions {
   port: number;
@@ -17,6 +25,31 @@ export interface RunningServer {
  * Connects to the database first and only then starts accepting HTTP requests,
  * so the API never serves traffic without a working database.
  */
-export function startServer(_options: StartServerOptions): Promise<RunningServer> {
-  return Promise.reject(new Error('Not implemented'));
+export async function startServer(options: StartServerOptions): Promise<RunningServer> {
+  await connectToDatabase(options.mongodbUri, options.connectionOptions);
+
+  const server = await listen(createApp(), options.port);
+
+  return {
+    port: (server.address() as AddressInfo).port,
+    stop: async () => {
+      await close(server);
+      await disconnectFromDatabase();
+    },
+  };
+}
+
+function listen(app: Express, port: number): Promise<Server> {
+  return new Promise((resolve, reject) => {
+    const server = createServer(app);
+    server.once('error', reject);
+    server.listen(port, () => resolve(server));
+  });
+}
+
+/** Stops accepting new connections and resolves once in-flight requests have finished. */
+function close(server: Server): Promise<void> {
+  return new Promise((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+  });
 }
