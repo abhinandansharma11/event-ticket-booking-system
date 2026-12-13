@@ -23,11 +23,6 @@ jobs:
     defaults:
       run:
         working-directory: backend
-    env:
-      # mongodb-memory-server downloads mongod here instead of node_modules/.cache, which
-      # `npm ci` deletes, so the binary can be cached between runs. No Atlas access is needed:
-      # tests start their own throwaway replica set.
-      MONGOMS_DOWNLOAD_DIR: ${{ runner.temp }}/mongodb-binaries
 
     steps:
       # Actions are pinned to full commit SHAs (tags can be moved); the comment shows the release.
@@ -35,6 +30,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # mongodb-memory-server downloads mongod into MONGOMS_DOWNLOAD_DIR instead of
+      # node_modules/.cache, which `npm ci` deletes, so the binary can be cached between runs.
+      # No Atlas access is needed: tests start their own throwaway replica set.
+      # The `runner` context is not available in job-level `env`, so the path is built from the
+      # runner's RUNNER_TEMP variable here and exported to every later step via GITHUB_ENV.
+      - name: Configure MongoDB binary directory
+        run: echo "MONGOMS_DOWNLOAD_DIR=${RUNNER_TEMP}/mongodb-binaries" >> "$GITHUB_ENV"
 
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -46,7 +49,7 @@ jobs:
       - name: Cache MongoDB binaries
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ runner.temp }}/mongodb-binaries
+          path: ${{ env.MONGOMS_DOWNLOAD_DIR }}
           # The mongod version is decided by the locked mongodb-memory-server version.
           key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('backend/package-lock.json') }}
 
