@@ -28,7 +28,15 @@ export interface RunningServer {
 export async function startServer(options: StartServerOptions): Promise<RunningServer> {
   await connectToDatabase(options.mongodbUri, options.connectionOptions);
 
-  const server = await listen(createApp(), options.port);
+  let server: Server;
+  try {
+    server = await listen(createApp(), options.port);
+  } catch (error) {
+    // Don't leave the database connection open when the server can't start. The startup
+    // error is the one worth reporting, so a failure while disconnecting must not replace it.
+    await disconnectFromDatabase().catch(() => undefined);
+    throw error;
+  }
 
   return {
     port: (server.address() as AddressInfo).port,
