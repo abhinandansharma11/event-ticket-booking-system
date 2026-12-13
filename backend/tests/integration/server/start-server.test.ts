@@ -1,0 +1,69 @@
+import mongoose from 'mongoose';
+import { startServer, type RunningServer } from '../../../src/start-server';
+import { getUnusedPort } from '../../helpers/network';
+import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
+
+const { connected, disconnected } = mongoose.ConnectionStates;
+
+const healthUrl = (port: number) => `http://127.0.0.1:${port}/api/health`;
+
+describe('startServer', () => {
+  let testDatabase: TestDatabase;
+  let server: RunningServer | undefined;
+
+  beforeAll(async () => {
+    testDatabase = await startTestDatabase();
+  }, 120_000);
+
+  afterEach(async () => {
+    await server?.stop();
+    server = undefined;
+    await mongoose.disconnect();
+  });
+
+  afterAll(async () => {
+    await testDatabase.stop();
+  });
+
+  it('connects to the database and then serves HTTP requests', async () => {
+    server = await startServer({ port: 0, mongodbUri: testDatabase.uri });
+
+    expect(mongoose.connection.readyState).toBe(connected);
+    const response = await fetch(healthUrl(server.port));
+    expect(response.status).toBe(200);
+  });
+
+  it('listens on the requested port', async () => {
+    const port = await getUnusedPort();
+
+    server = await startServer({ port, mongodbUri: testDatabase.uri });
+
+    expect(server.port).toBe(port);
+    await expect(fetch(healthUrl(port))).resolves.toHaveProperty('status', 200);
+  });
+
+  it('refuses to start, without listening, when the database is unreachable', async () => {
+    const appPort = await getUnusedPort();
+    const databasePort = await getUnusedPort();
+
+    const starting = startServer({
+      port: appPort,
+      mongodbUri: `mongodb://127.0.0.1:${databasePort}/unreachable`,
+      connectionOptions: { serverSelectionTimeoutMS: 500 },
+    });
+
+    await expect(starting).rejects.toThrow(/unable to connect to mongodb/i);
+    await expect(fetch(healthUrl(appPort))).rejects.toThrow();
+  });
+
+  describe('stop', () => {
+    it('stops accepting HTTP requests and closes the database connection', async () => {
+      const running = await startServer({ port: 0, mongodbUri: testDatabase.uri });
+
+      await running.stop();
+
+      expect(mongoose.connection.readyState).toBe(disconnected);
+      await expect(fetch(healthUrl(running.port))).rejects.toThrow();
+    });
+  });
+});
