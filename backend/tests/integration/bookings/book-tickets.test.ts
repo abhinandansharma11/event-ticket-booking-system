@@ -8,6 +8,7 @@ import {
   createLoggedInUser,
   type LoggedInUser,
 } from '../../helpers/authenticated-users';
+import { acceptWritesTo, rejectWritesTo } from '../../helpers/database-faults';
 import { buildAuthSettings } from '../../helpers/fixtures/auth-settings';
 import { buildEventInput, type EventInput } from '../../helpers/fixtures/events';
 import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
@@ -45,19 +46,6 @@ interface ResponseBody {
   error: { code: string; message: string; details: { field: string; message: string }[] };
 }
 const bodyOf = (response: Response) => response.body as ResponseBody;
-
-/**
- * Makes MongoDB itself reject writes to a collection, through a collection validator. This
- * fails a real write inside the booking transaction without mocking any application code.
- */
-async function rejectWritesTo(collection: string, validator: object) {
-  const db = mongoose.connection.db!;
-  const exists = (await db.listCollections({ name: collection }).toArray()).length > 0;
-  if (exists) await db.command({ collMod: collection, validator, validationLevel: 'strict' });
-  else await db.createCollection(collection, { validator, validationLevel: 'strict' });
-}
-const acceptWritesTo = (collection: string) =>
-  mongoose.connection.db!.command({ collMod: collection, validator: {} });
 
 describe('POST /api/events/:id/book', () => {
   const app = createApp({ auth: buildAuthSettings() });
