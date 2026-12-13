@@ -1,10 +1,8 @@
 import { z } from 'zod';
+import { nonBlankString, requiredString } from '../../http/schema-fields';
 import { fitsBcryptLimit, MAX_PASSWORD_BYTES } from './password';
 
 const MIN_PASSWORD_LENGTH = 8;
-
-const requiredString = () =>
-  z.string({ error: (issue) => (issue.input === undefined ? 'is required' : 'must be a string') });
 
 /** Emails are compared case-insensitively, so they are trimmed and lowercased before use. */
 const email = () =>
@@ -15,7 +13,7 @@ const email = () =>
  * client cannot grant itself privileges. New users always get the default role.
  */
 export const registerSchema = z.strictObject({
-  name: requiredString().trim().min(1, 'must not be blank'),
+  name: nonBlankString(),
   email: email(),
   password: requiredString()
     .min(MIN_PASSWORD_LENGTH, `must be at least ${MIN_PASSWORD_LENGTH} characters`)
