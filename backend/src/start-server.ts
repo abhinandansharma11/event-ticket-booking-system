@@ -2,6 +2,7 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { Express } from 'express';
 import { createApp } from './app';
+import type { AuthSettings } from './modules/auth/auth.settings';
 import {
   connectToDatabase,
   disconnectFromDatabase,
@@ -13,6 +14,7 @@ export interface StartServerOptions {
   port: number;
   mongodbUri: string;
   connectionOptions?: DatabaseConnectionOptions;
+  auth: AuthSettings;
 }
 
 export interface RunningServer {
@@ -34,7 +36,7 @@ export async function startServer(options: StartServerOptions): Promise<RunningS
     // Models register themselves when the route modules imported by ./app load, so every
     // model is known here. Constraints such as the unique email index exist before any request.
     await ensureIndexes();
-    server = await listen(createApp(), options.port);
+    server = await listen(createApp({ auth: options.auth }), options.port);
   } catch (error) {
     // Don't leave the database connection open when the server can't start. The startup
     // error is the one worth reporting, so a failure while disconnecting must not replace it.

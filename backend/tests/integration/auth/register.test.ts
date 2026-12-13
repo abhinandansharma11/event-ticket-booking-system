@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import request, { type Response } from 'supertest';
 import { createApp } from '../../../src/app';
 import { connectToDatabase, disconnectFromDatabase } from '../../../src/db/connection';
+import { buildAuthSettings } from '../../helpers/fixtures/auth-settings';
 import { buildRegistration, type RegistrationDetails } from '../../helpers/fixtures/users';
 import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
 
@@ -23,7 +24,7 @@ interface ResponseBody {
 const bodyOf = (response: Response) => response.body as ResponseBody;
 
 describe('POST /api/auth/register', () => {
-  const app = createApp();
+  const app = createApp({ auth: buildAuthSettings() });
   let testDatabase: TestDatabase;
 
   const register = (body: object) => request(app).post(REGISTER_URL).send(body);

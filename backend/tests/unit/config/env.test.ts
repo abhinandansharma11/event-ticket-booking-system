@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { loadConfig } from '../../../src/config/env';
+import { generateJwtSecret } from '../../helpers/fixtures/auth-settings';
 
 const LOCAL_MONGODB_URI = 'mongodb://127.0.0.1:27017/event-ticket-booking-dev';
+const MIN_JWT_SECRET_LENGTH = 32;
 
 /** Builds a valid environment; each test overrides only the variable it is about. */
 function buildEnv(overrides: Record<string, string | undefined> = {}) {
@@ -9,18 +11,29 @@ function buildEnv(overrides: Record<string, string | undefined> = {}) {
     NODE_ENV: 'development',
     PORT: '4000',
     MONGODB_URI: LOCAL_MONGODB_URI,
+    JWT_SECRET: generateJwtSecret(),
+    JWT_EXPIRES_IN_SECONDS: '3600',
     ...overrides,
   };
 }
 
 describe('loadConfig', () => {
   it('maps valid environment variables to typed configuration', () => {
-    const config = loadConfig(buildEnv({ NODE_ENV: 'production', PORT: '8080' }));
+    const jwtSecret = generateJwtSecret();
+    const config = loadConfig(
+      buildEnv({
+        NODE_ENV: 'production',
+        PORT: '8080',
+        JWT_SECRET: jwtSecret,
+        JWT_EXPIRES_IN_SECONDS: '900',
+      }),
+    );
 
     expect(config).toEqual({
       nodeEnv: 'production',
       port: 8080,
       mongodbUri: LOCAL_MONGODB_URI,
+      auth: { jwtSecret, jwtExpiresInSeconds: 900 },
     });
   });
 
@@ -76,6 +89,59 @@ describe('loadConfig', () => {
 
     it('is required', () => {
       expect(() => loadConfig(buildEnv({ MONGODB_URI: undefined }))).toThrow(/MONGODB_URI/);
+    });
+  });
+
+  describe('JWT_SECRET', () => {
+    it.each([
+      ['the minimum length', 'k'.repeat(MIN_JWT_SECRET_LENGTH)],
+      ['a long random value', generateJwtSecret()],
+    ])('accepts %s', (_case, secret) => {
+      expect(loadConfig(buildEnv({ JWT_SECRET: secret })).auth.jwtSecret).toBe(secret);
+    });
+
+    it.each([
+      ['one character too short', 'k'.repeat(MIN_JWT_SECRET_LENGTH - 1)],
+      ['empty', ''],
+    ])('rejects a secret that is %s', (_case, secret) => {
+      expect(() => loadConfig(buildEnv({ JWT_SECRET: secret }))).toThrow(/JWT_SECRET/);
+    });
+
+    it('is required', () => {
+      expect(() => loadConfig(buildEnv({ JWT_SECRET: undefined }))).toThrow(/JWT_SECRET/);
+    });
+
+    it('never includes the secret in the error message', () => {
+      const tooShortSecret = `s-${randomUUID().slice(0, 20)}`;
+
+      const load = () => loadConfig(buildEnv({ JWT_SECRET: tooShortSecret }));
+
+      expect(load).toThrow(/JWT_SECRET/);
+      expect(load).not.toThrow(tooShortSecret);
+    });
+  });
+
+  describe('JWT_EXPIRES_IN_SECONDS', () => {
+    it.each([
+      ['1', 1],
+      ['900', 900],
+      ['86400', 86_400],
+    ])('accepts %s as %d seconds', (raw, seconds) => {
+      const config = loadConfig(buildEnv({ JWT_EXPIRES_IN_SECONDS: raw }));
+
+      expect(config.auth.jwtExpiresInSeconds).toBe(seconds);
+    });
+
+    it.each(['0', '-60', '1.5', '1h', 'abc', ''])('rejects %p', (raw) => {
+      expect(() => loadConfig(buildEnv({ JWT_EXPIRES_IN_SECONDS: raw }))).toThrow(
+        /JWT_EXPIRES_IN_SECONDS/,
+      );
+    });
+
+    it('is required', () => {
+      expect(() => loadConfig(buildEnv({ JWT_EXPIRES_IN_SECONDS: undefined }))).toThrow(
+        /JWT_EXPIRES_IN_SECONDS/,
+      );
     });
   });
 

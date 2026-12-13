@@ -1,6 +1,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import path from 'node:path';
+import { generateJwtSecret } from '../../helpers/fixtures/auth-settings';
 import { getUnusedPort } from '../../helpers/network';
 import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
 
@@ -42,6 +43,8 @@ describeOnPosix('server entry point (smoke test)', () => {
           NODE_ENV: 'test',
           PORT: String(port),
           MONGODB_URI: testDatabase.uri,
+          JWT_SECRET: generateJwtSecret(),
+          JWT_EXPIRES_IN_SECONDS: '3600',
         },
         stdio: ['ignore', 'pipe', 'pipe'],
       });

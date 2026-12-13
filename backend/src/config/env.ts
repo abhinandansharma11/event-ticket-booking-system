@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { AuthSettings } from '../modules/auth/auth.settings';
 
 export type NodeEnv = 'development' | 'test' | 'production';
 
@@ -7,6 +8,7 @@ export interface AppConfig {
   nodeEnv: NodeEnv;
   port: number;
   mongodbUri: string;
+  auth: AuthSettings;
 }
 
 const MIN_PORT = 1;
@@ -51,5 +53,11 @@ export function loadConfig(env: Record<string, string | undefined>): AppConfig {
   }
 
   const { NODE_ENV, PORT, MONGODB_URI } = result.data;
-  return { nodeEnv: NODE_ENV, port: PORT, mongodbUri: MONGODB_URI };
+  return {
+    nodeEnv: NODE_ENV,
+    port: PORT,
+    mongodbUri: MONGODB_URI,
+    // RED placeholder: JWT_SECRET and JWT_EXPIRES_IN_SECONDS are read and validated in the GREEN step.
+    auth: { jwtSecret: '', jwtExpiresInSeconds: 0 },
+  };
 }

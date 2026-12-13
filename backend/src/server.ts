@@ -14,7 +14,11 @@ const errorMessage = (error: unknown) => (error instanceof Error ? error.message
 
 async function main(): Promise<void> {
   const config = loadConfig(process.env);
-  const server = await startServer({ port: config.port, mongodbUri: config.mongodbUri });
+  const server = await startServer({
+    port: config.port,
+    mongodbUri: config.mongodbUri,
+    auth: config.auth,
+  });
   console.log(`API server listening on port ${server.port} (${config.nodeEnv})`);
 
   for (const signal of SHUTDOWN_SIGNALS) {

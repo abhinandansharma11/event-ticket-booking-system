@@ -2,10 +2,12 @@ import { randomUUID } from 'node:crypto';
 import mongoose from 'mongoose';
 import { UserModel } from '../../../src/modules/users/user.model';
 import { startServer, type RunningServer } from '../../../src/start-server';
+import { buildAuthSettings } from '../../helpers/fixtures/auth-settings';
 import { getUnusedPort, occupyPort } from '../../helpers/network';
 import { startTestDatabase, type TestDatabase } from '../../helpers/test-database';
 
 const { connected, disconnected } = mongoose.ConnectionStates;
+const auth = buildAuthSettings();
 
 const healthUrl = (port: number) => `http://127.0.0.1:${port}/api/health`;
 
@@ -34,7 +36,7 @@ describe('startServer', () => {
   });
 
   it('connects to the database and then serves HTTP requests', async () => {
-    server = await startServer({ port: 0, mongodbUri: testDatabase.uri });
+    server = await startServer({ auth, port: 0, mongodbUri: testDatabase.uri });
 
     expect(mongoose.connection.readyState).toBe(connected);
     const response = await fetch(healthUrl(server.port));
@@ -44,7 +46,7 @@ describe('startServer', () => {
   it('listens on the requested port', async () => {
     const port = await getUnusedPort();
 
-    server = await startServer({ port, mongodbUri: testDatabase.uri });
+    server = await startServer({ auth, port, mongodbUri: testDatabase.uri });
 
     expect(server.port).toBe(port);
     await expect(fetch(healthUrl(port))).resolves.toHaveProperty('status', 200);
@@ -55,6 +57,7 @@ describe('startServer', () => {
     const databasePort = await getUnusedPort();
 
     const starting = startServer({
+      auth,
       port: appPort,
       mongodbUri: `mongodb://127.0.0.1:${databasePort}/unreachable`,
       connectionOptions: { serverSelectionTimeoutMS: 500 },
@@ -68,7 +71,7 @@ describe('startServer', () => {
     const occupied = await occupyPort();
 
     try {
-      const starting = startServer({ port: occupied.port, mongodbUri: testDatabase.uri });
+      const starting = startServer({ auth, port: occupied.port, mongodbUri: testDatabase.uri });
 
       await expect(starting).rejects.toMatchObject({ code: 'EADDRINUSE' });
       expect(mongoose.connection.readyState).toBe(disconnected);
@@ -81,7 +84,7 @@ describe('startServer', () => {
     // A database of its own, so no earlier test can already have built the index.
     const mongodbUri = withDatabaseName(testDatabase.uri, `indexes-${randomUUID()}`);
 
-    server = await startServer({ port: 0, mongodbUri });
+    server = await startServer({ auth, port: 0, mongodbUri });
 
     const indexes = await UserModel.collection.indexes();
     expect(indexes).toEqual(
@@ -91,7 +94,7 @@ describe('startServer', () => {
 
   describe('stop', () => {
     it('stops accepting HTTP requests and closes the database connection', async () => {
-      const running = await startServer({ port: 0, mongodbUri: testDatabase.uri });
+      const running = await startServer({ auth, port: 0, mongodbUri: testDatabase.uri });
 
       await running.stop();
 
