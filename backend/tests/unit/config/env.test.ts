@@ -59,6 +59,7 @@ describe('loadConfig', () => {
       ['https://tickets.example.com/', ['https://tickets.example.com']],
       ['HTTPS://Tickets.Example.COM', ['https://tickets.example.com']],
       ['https://tickets.example.com:443', ['https://tickets.example.com']],
+      ['http://[::1]:5173/', ['http://[::1]:5173']],
       ['https://tickets.example.com,https://tickets.example.com/', ['https://tickets.example.com']],
     ])('reads %p as the origins %p', (value, expected) => {
       expect(corsOrigins(value)).toEqual(expected);
@@ -66,11 +67,19 @@ describe('loadConfig', () => {
 
     it.each([
       ['a wildcard', '*'],
+      ['a hostname with a percent-encoded wildcard', 'https://%2A.tickets.example.com'],
       ['an origin without a scheme', 'localhost:5173'],
       ['a non-web scheme', 'ftp://files.example.com'],
+      ['an origin with an out-of-range port', 'https://tickets.example.com:65536'],
       ['an origin with a path', 'https://tickets.example.com/app'],
+      ['an origin with a path that normalizes to the root', 'https://tickets.example.com/app/..'],
       ['an origin with a query', 'https://tickets.example.com?x=1'],
+      ['an origin with an empty query', 'https://tickets.example.com?'],
+      ['an origin with an empty fragment', 'https://tickets.example.com#'],
       ['an origin with credentials', 'https://user:secret@tickets.example.com'],
+      ['an origin with empty user info', 'https://@tickets.example.com'],
+      ['an origin with a malformed scheme separator', 'https:/tickets.example.com'],
+      ['an origin with a trailing backslash', 'https://tickets.example.com\\'],
       ['text that is not a URL', 'tickets'],
       ['a list with one invalid entry', 'https://tickets.example.com,*'],
     ])('rejects %s', (_case, value) => {

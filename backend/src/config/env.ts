@@ -40,21 +40,15 @@ export const mongodbUriSchema = requiredString().regex(
  * null for anything else, including wildcards, paths and credentials.
  */
 function toOrigin(entry: string): string | null {
-  let url: URL;
+  // Check the original text before URL can normalize away invalid parts.
+  if (!/^https?:\/\/[^/?#@\\\s]+\/?$/i.test(entry)) return null;
+
   try {
-    url = new URL(entry);
+    const { origin } = new URL(entry);
+    return origin.includes('*') ? null : origin;
   } catch {
     return null;
   }
-  const isOriginOnly =
-    (url.protocol === 'http:' || url.protocol === 'https:') &&
-    !url.username &&
-    !url.password &&
-    url.pathname === '/' &&
-    !url.search &&
-    !url.hash &&
-    !entry.includes('*');
-  return isOriginOnly ? url.origin : null;
 }
 
 /** A comma-separated list of origins; blank entries are ignored and duplicates removed. */
