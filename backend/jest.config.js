@@ -16,6 +16,7 @@ module.exports = {
   },
   roots: ['<rootDir>/src', '<rootDir>/tests'],
   testMatch: ['**/*.test.ts'],
+  globalSetup: '<rootDir>/tests/global-setup.ts',
   clearMocks: true,
   collectCoverageFrom: [
     'src/**/*.ts',
