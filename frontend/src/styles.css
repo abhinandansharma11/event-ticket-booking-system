@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Colours meet WCAG AA contrast for their intended pairings:
+ * ink on paper for text, white on accent for buttons.
+ */
+@theme {
+  --color-paper: #faf8f5;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-line: #e7e5e4;
+  --color-accent: #c2410c;
+  --color-accent-strong: #9a3412;
+  --color-accent-soft: #fff7ed;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
